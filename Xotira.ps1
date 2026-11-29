@@ -7,6 +7,25 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
+# Ishga tushishda xato bo'lsa - ko'rsatish va faylga yozish (oyna jim yopilib qolmasin)
+$script:errLog = Join-Path $(if ($PSScriptRoot) { $PSScriptRoot } else { $env:TEMP }) 'Xotira_xato.txt'
+trap {
+    $m = "$_`r`n$($_.InvocationInfo.PositionMessage)"
+    try { [IO.File]::WriteAllText($script:errLog, $m) } catch {}
+    Write-Host $m -ForegroundColor Red
+    try { [void][System.Windows.Forms.MessageBox]::Show("Ошибка / Xato:`n`n$m", "Xotira") } catch {}
+    exit 1
+}
+
+# Qora konsol oynasini dastur ochilgandan keyin yashirish
+try {
+    Add-Type -Namespace Native -Name Win -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+'@
+} catch {}
+function Hide-Console { try { [void][Native.Win]::ShowWindow([Native.Win]::GetConsoleWindow(), 0) } catch {} }
+
 $PhotoExt  = @('.jpg','.jpeg','.jfif','.png','.heic','.heif','.gif','.webp','.bmp','.tif','.tiff','.avif',
                '.dng','.raw','.arw','.cr2','.nef','.orf','.rw2')
 $VideoExt  = @('.mp4','.mov','.3gp','.3gpp','.3g2','.mkv','.avi','.webm','.m4v','.ts','.mts','.m2ts',
@@ -682,6 +701,8 @@ $form.ClientSize = New-Object System.Drawing.Size(1040, 680)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedSingle'
 $form.MaximizeBox = $false
+$form.WindowState = 'Normal'
+$form.ShowInTaskbar = $true
 $form.BackColor = $C_Card
 $form.Font = F 10
 
@@ -918,7 +939,7 @@ $btnLang.Add_Click({
     $new = if ($script:lang -eq 'uz') { 'ru' } else { 'uz' }
     try { [IO.File]::WriteAllText($script:cfgPath, $new) } catch {}
     $me = if ($PSCommandPath) { $PSCommandPath } else { $MyInvocation.MyCommand.Path }
-    Start-Process powershell -WindowStyle Minimized -ArgumentList @('-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Minimized', '-File', ('"' + $me + '"'))
+    Start-Process powershell -ArgumentList @('-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $me + '"'))
     $form.Close()
 })
 $btnStop.Add_Click({ $script:stop = $true; $lblStatus.Text = (L "Остановка (ожидание завершения текущего файла)..." "To'xtatilmoqda (joriy fayl tugashi kutilmoqda)...") })
@@ -934,6 +955,9 @@ $timer.Add_Tick({
     if ($before -ne $after -or $script:devState -eq 'wait') { Update-DeviceCard }
 })
 $form.Add_Shown({
+    $form.WindowState = 'Normal'
+    $form.TopMost = $true; $form.Activate(); $form.TopMost = $false
+    Hide-Console
     Show-Page 0
     Update-DeviceCard
     Check-Phones
