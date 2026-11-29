@@ -1,4 +1,4 @@
-﻿﻿# Xotira - Android rasm va video menejeri
+﻿# Xotira - Android rasm va video menejeri
 # IMPORT : Android telefon -> D:\<Telefon nomi>\<yyyy-MM-dd>\  (sana bo'yicha, eskilari tepada)
 # EKSPORT: kompyuter -> Android telefon
 # Telefon USB orqali "Fayl uzatish" (MTP) rejimida ulanadi. Apple qurilmalari ro'yxatga kirmaydi.
