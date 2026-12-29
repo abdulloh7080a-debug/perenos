@@ -4,7 +4,9 @@
   <ScrollViewer.RenderTransform><TranslateTransform/></ScrollViewer.RenderTransform>
   <StackPanel Width="640" Margin="0,6,0,36">
     <TextBlock Style="{StaticResource H1}" Text="[[Настройки||Sozlamalar]]" Margin="0,0,0,18"/>
-    <Border Background="@Card@" CornerRadius="12">
+    <TextBlock Text="[[Язык и оформление||Til va ko‘rinish]]" FontSize="13" FontWeight="SemiBold" Foreground="@Muted@"
+        Margin="6,0,0,8"/>
+    <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Border MinHeight="52" Padding="16,9">
           <Grid>
@@ -80,13 +82,13 @@
         </Border>
       </StackPanel>
     </Border>
-    <TextBlock Style="{StaticResource Mu}" FontSize="13" Text="[[Сохранение на компьютер||Kompyuterga saqlash]]"
-        Margin="16,26,16,7"/>
-    <Border Background="@Card@" CornerRadius="12">
+    <TextBlock Text="[[Сохранение на компьютер||Kompyuterga saqlash]]" FontSize="13" FontWeight="SemiBold"
+        Foreground="@Muted@" Margin="6,26,0,8"/>
+    <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Button x:Name="bDst" Style="{StaticResource Row}" MinHeight="52"
             AutomationProperties.Name="[[Папка для сохранения||Saqlash papkasi]]">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -205,8 +207,9 @@
     <TextBlock Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17"
         Text="[[У фото из WhatsApp и скриншотов часто нет даты съёмки. С ней они встанут на iPhone по порядку. Оригиналы на телефоне не меняются.||WhatsApp rasmlari va skrinshotlarda ko‘pincha sana bo‘lmaydi. Sana yozilsa, iPhone’da tartib bilan turadi. Telefondagi asl nusxa o‘zgarmaydi.]]"
         Margin="16,7,16,0"/>
-    <TextBlock Style="{StaticResource Mu}" FontSize="13" Text="[[При работе||Ish paytida]]" Margin="16,22,16,7"/>
-    <Border Background="@Card@" CornerRadius="12">
+    <TextBlock Text="[[При работе||Ish paytida]]" FontSize="13" FontWeight="SemiBold" Foreground="@Muted@"
+        Margin="6,22,0,8"/>
+    <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Border MinHeight="52" Padding="16,9">
           <Grid>
@@ -278,11 +281,12 @@
         </Border>
       </StackPanel>
     </Border>
-    <Border Height="22"/>
-    <Border Background="@Card@" CornerRadius="12">
+    <TextBlock Text="[[Справка||Ma’lumot]]" FontSize="13" FontWeight="SemiBold" Foreground="@Muted@"
+        Margin="6,22,0,8"/>
+    <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Button x:Name="bLog" Style="{StaticResource Row}" MinHeight="52">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -321,7 +325,7 @@
               </StackPanel>
             </ContentControl>
             <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
-              <TextBlock x:Name="ver" Style="{StaticResource Mu}" FontSize="15" Text="5.1"/>
+              <TextBlock x:Name="ver" Style="{StaticResource Mu}" FontSize="15" Text="5.3"/>
             </ContentControl>
           </Grid>
         </Border>

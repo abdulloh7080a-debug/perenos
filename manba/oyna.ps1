@@ -120,7 +120,10 @@ function Update-DeviceCard {
     $on = [bool]($script:ph -and $script:storages.Count); $seen = [bool]($script:ids.Count -or $script:ph)
     if ($on) {
         $m = Get-PhoneTitle; Say $hTitle $m; $nm = [string]$script:ph.Name; Say $hSub $(if ($nm -and $nm -ne $m) { $nm } else { L 'Подключён' 'Ulangan' })
-        $cSaveS.Text = (L 'В папку ' '') + (Join-Path $script:S.Folder (Clean-Name $nm)) + (L '' ' papkasiga')
+        $savePath = Join-Path $script:S.Folder (Get-SaveFolderName)
+        $cSaveS.Text = (L 'В папку ' '') + $savePath + (L '' ' papkasiga')
+        $cSaveS.ToolTip = $savePath
+        $cSave.ToolTip = $savePath
         if (-not $script:busy) {
             try {
                 $cap = $script:ph.Total; $free = $script:ph.Left
@@ -130,6 +133,8 @@ function Update-DeviceCard {
     } else {
         Vis $hStore $false
         $cSaveS.Text = (L "На $($script:S.Folder), в папку с именем телефона" "$($script:S.Folder) ga, telefon nomli papkaga")
+        $cSaveS.ToolTip = $script:S.Folder
+        $cSave.ToolTip = $script:S.Folder
         if ($seen) { Say $hTitle (L 'Нажмите «Разрешить» на телефоне' 'Telefonda «Ruxsat berish» ni bosing'); Say $hSub (L 'Если вопроса на экране нет, откройте шторку и выберите для USB «Передача файлов».' 'Ekranda savol chiqmasa, pardani tushirib, USB uchun «Fayl uzatish» ni tanlang.') }
         else { Say $hTitle (L 'Подключите телефон' 'Telefonni ulang'); Say $hSub (L 'Любой Android: Samsung, Xiaomi, Honor. Вставьте кабель и разблокируйте экран.' 'Istalgan Android: Samsung, Xiaomi, Honor. Kabelni ulang va ekran qulfini oching.') }
     }
@@ -176,7 +181,7 @@ function Start-Progress([string]$title, $items) {
     $script:pAll = [double]0; foreach ($x in $items) { $script:pAll += [double]$x.Size }
     $script:pDone = [double]0; $script:pCopied = [double]0; $script:pTick = [Environment]::TickCount
     $script:pWatch.Reset(); $script:pWatch.Start()
-    $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
+    $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $pFile.Text = ''; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
     $script:rows.Clear(); $script:pRow = $null; $prev.Source = $null; $prevOld.Source = $null
     Pump
 }
@@ -190,7 +195,9 @@ function Show-Speed([double]$part) {
         $pLeft.Text = if ($left -lt 60) { L 'Осталось меньше минуты' 'Bir daqiqadan kam qoldi' } else { $m = [math]::Ceiling($left / 60); L "Осталось около $m мин" "Taxminan $m daqiqa qoldi" }
     }
     $pSpeed.Text = $t
-    if ($script:pAll -gt 0) { $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r)) }
+    if ($script:pAll -gt 0) {
+        $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r))
+    }
 }
 
 function Show-Current([int]$i, [int]$n, $it) {
@@ -198,6 +205,7 @@ function Show-Current([int]$i, [int]$n, $it) {
     if ($paCopy.Visibility -ne 'Visible') { Vis $paWait $false; $wBar.IsIndeterminate = $false; Vis $paCopy $true; Set-Steps $false; $prog.Tag = 'live'; [XMove]::Go($paCopy, $pOp, 0, 1, 260, 0, 'out'); [XMove]::Rise($paCopy, 22, .45, 1, 0) }
     Set-Phone 'Photo' $(if ($script:job -eq 'save') { 'down' } else { 'up' })
     $pCount.Text = (L "Файл $i из $n" "Fayl $i / $n")
+    $pFile.Text = [string]$it.Name
     Show-Speed 0
     if ($script:rows.Count -ge 300) { $script:rows.RemoveAt(0) }
     if ($script:pRow) { $script:pRow.Fresh = '' }
@@ -242,15 +250,45 @@ function Show-Done([string]$title, [string]$sub, $nums, $failed, [string]$tip, [
     $script:doneShown = $true
     $dT.Text = $title; $dS.Text = $sub; $dTip.Text = $tip; Vis $dTip ([bool]$tip)
     $n1.Text = [string]$nums[0][0]; $l1.Text = $nums[0][1]; $n2.Text = [string]$nums[1][0]; $l2.Text = $nums[1][1]; $n3.Text = [string]$nums[2][0]; $l3.Text = $nums[2][1]
-    $c = if ($good) { '#34C759' } elseif ($failed.Count) { '#FF9500' } else { '#8E8E93' }
+    $c = if ($good) { $script:C['Ok'] } elseif ($failed.Count) { $script:C['Warn'] } else { $script:C['Skip'] }
     $dDot.Fill = [Windows.Media.BrushConverter]::new().ConvertFromString($c)
     $dPath.Data = [Windows.Media.Geometry]::Parse($(if ($good) { 'M4.8,12.8 L9.8,17.6 L19.4,6.8' } elseif ($failed.Count) { 'M12,4.5 V13.5 M12,19 V19.1' } else { 'M8.6,5.5 V18.5 M15.4,5.5 V18.5' }))
-    Vis $dErrBox ($failed.Count -gt 0); $dErr.Text = (($failed | Select-Object -First 200 | ForEach-Object { "$($_.Rel)\$($_.Name)" }) -join "`n")
-    $script:cheer = ($good -and $nums[0][0] -gt 0); Vis $dOpen ($script:job -eq 'save'); Vis $d3u ($script:job -eq 'save' -and [bool]$path3u)
+    try {
+        $dIco.Background = [Windows.Media.BrushConverter]::new().ConvertFromString($c)
+        $dIcoT.Text = $(if ($good) { [char]0x2713 } elseif ($failed.Count) { '!' } else { [char]0x2016 })
+    } catch {}
+    Vis $dErrBox ($failed.Count -gt 0)
+    $dErr.Text = (($failed | Select-Object -First 200 | ForEach-Object {
+        $why = [string]$_.Why
+        if ($why) { "$($_.Rel)\$($_.Name) — $why" } else { "$($_.Rel)\$($_.Name)" }
+    }) -join "`n")
+    $script:cheer = ($good -and $nums[0][0] -gt 0); Vis $dOpen ($script:job -eq 'save'); Vis $dRetry ($failed.Count -gt 0); Vis $d3u ($script:job -eq 'save' -and [bool]$path3u)
     if ($script:S.Sound -and $good) { try { [Media.SystemSounds]::Asterisk.Play() } catch {} }
 }
 
-function Log([string]$t) { try { New-Item -ItemType Directory -Force -Path $script:stateDir | Out-Null; [IO.File]::AppendAllText((Join-Path $script:stateDir 'jurnal.txt'), ('{0}  {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t) + "`r`n") } catch {} }
+function Log([string]$t) {
+    try {
+        New-Item -ItemType Directory -Force -Path $script:stateDir | Out-Null
+        $f = Join-Path $script:stateDir 'jurnal.txt'
+        if (Test-Path -LiteralPath $f) {
+            $len = [long](Get-Item -LiteralPath $f -Force).Length
+            if ($len -gt 1MB) {
+                $keep = [Math]::Min([long](512KB), $len)
+                $fs = [IO.File]::Open($f, 'Open', 'Read', 'ReadWrite')
+                try {
+                    [void]$fs.Seek(-$keep, 'End')
+                    $buf = New-Object byte[] $keep
+                    $n = $fs.Read($buf, 0, $buf.Length)
+                } finally { $fs.Dispose() }
+                $txt = [Text.Encoding]::UTF8.GetString($buf, 0, $n)
+                $cut = $txt.IndexOf("`n")
+                if ($cut -ge 0 -and $cut + 1 -lt $txt.Length) { $txt = $txt.Substring($cut + 1) }
+                [IO.File]::WriteAllText($f, $txt, (New-Object System.Text.UTF8Encoding($false)))
+            }
+        }
+        [IO.File]::AppendAllText($f, ('{0}  {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t) + "`r`n")
+    } catch {}
+}
 
 function Set-Busy([bool]$b) {
     $script:busy = $b; $script:stop = $false; Set-Pause $false
@@ -279,6 +317,10 @@ function Start-Job2([string]$job) {
     if ($bad) { [void](Msg (L "Не получилось: $bad" "Bo‘lmadi: $bad")) }
 }
 function Request-Job([string]$job) { if (-not $script:busy) { [void]$win.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::Normal, [Action]([scriptblock]::Create("Start-Job2 '$job'"))) } }
+function Retry-Failed {
+    if ($script:busy) { return }
+    if ($script:job -eq 'send') { Request-Job 'send' } else { Request-Job 'save' }
+}
 
 function Check-Phones {
     if ($script:busy -or $script:linking) { return }
@@ -358,8 +400,42 @@ function Rebuild-Window {
 
 # Papkaga yangi versiya qo'yilgan bo'lsa - tepada taklif chiqadi, bosilsa dastur qayta ochiladi
 $script:me = Join-Path $XDir 'Xotira.ps1'; $script:meTime = $(try { [IO.File]::GetLastWriteTimeUtc($script:me) } catch { $null })
+function Save-RunningBackup {
+    try {
+        $src = Join-Path $XDir 'Xotira.ps1'
+        if (-not (Test-Path -LiteralPath $src)) { return }
+        $z = Join-Path $XDir 'zaxira'
+        $vz = Join-Path $z ([string]$script:Version)
+        New-Item -ItemType Directory -Force -Path $vz | Out-Null
+        Copy-Item -LiteralPath $src -Destination (Join-Path $vz 'Xotira.ps1') -Force
+        $prev = Join-Path $z 'Xotira.ps1'
+        if (-not (Test-Path -LiteralPath $prev)) { Copy-Item -LiteralPath $src -Destination $prev -Force }
+    } catch { Log (L "Не удалось сохранить резервную копию: $_" "Zaxira nusxa saqlanmadi: $_") }
+}
+function Test-UpdateFile([string]$path) {
+    try {
+        $tok = $null; $err = $null
+        [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tok, [ref]$err)
+        if ($err -and $err.Count) {
+            Log (L "Обновление пропущено: $($err[0].Message)" "Yangilanish o‘tkazib yuborildi: $($err[0].Message)")
+            return $false
+        }
+        return $true
+    } catch {
+        Log (L "Обновление пропущено: $_" "Yangilanish o‘tkazib yuborildi: $_")
+        return $false
+    }
+}
 function Restart-App {
     if ($script:busy) { return }
+    if (-not (Test-UpdateFile $script:me)) { Vis $bUpd $false; $script:newVer = $false; return }
+    try {
+        $z = Join-Path $XDir 'zaxira'
+        New-Item -ItemType Directory -Force -Path $z | Out-Null
+        $running = Join-Path (Join-Path $z ([string]$script:Version)) 'Xotira.ps1'
+        if (Test-Path -LiteralPath $running) { Copy-Item -LiteralPath $running -Destination (Join-Path $z 'Xotira.ps1') -Force }
+        elseif (-not (Test-Path -LiteralPath (Join-Path $z 'Xotira.ps1'))) { Save-RunningBackup }
+    } catch { Log (L "Не удалось сохранить резервную копию: $_" "Zaxira nusxa saqlanmadi: $_") }
     $env:XOTIRA_QAYTA = '1'; Start-Process "$env:SystemRoot\System32\wscript.exe" ('"' + (Join-Path $XDir 'Xotira.vbs') + '"')
     $win.Close()
 }
@@ -428,12 +504,13 @@ function Build-Window {
     $tL.Add_Click({ Set-Look 'Theme' 'light' $thTheme 0 }); $tD.Add_Click({ Set-Look 'Theme' 'dark' $thTheme 1 }); $tA.Add_Click({ Set-Look 'Theme' 'auto' $thTheme 2 })
     $map = @{ kPhoto = 'Photo'; kVideo = 'Video'; kExtra = 'Extra'; kDate = 'AddDate'; kAsk = 'Ask'; kOpen = 'OpenAfter'; kSound = 'Sound' }
     foreach ($k in $map.Keys) { $o = Get-Variable $k -ValueOnly; $o.Uid = $map[$k]; $o.IsChecked = [bool]$script:S[$map[$k]]; $o.Add_Click({ param($s, $e) $script:S[$s.Uid] = [bool]$s.IsChecked; Save-Settings }) }
-    $bDst.Add_Click({ $p = Pick-Folder (L 'Куда сохранять фото' 'Rasmlar qayerga saqlansin') $script:S.Folder; if ($p) { $script:S.Folder = $p; Save-Settings; Update-DeviceCard } })
+    $pickDst = { $p = Pick-Folder (L 'Куда сохранять фото' 'Rasmlar qayerga saqlansin') $script:S.Folder; if ($p) { $script:S.Folder = $p; Save-Settings; Update-DeviceCard } }
+    $bDst.Add_Click($pickDst); $bFolder.Add_Click($pickDst)
     $bLog.Add_Click({ $f = Join-Path $script:stateDir 'jurnal.txt'; if (Test-Path -LiteralPath $f) { Start-Process notepad.exe ('"' + $f + '"') } else { Request-Msg (L 'Ошибок пока не было.' "Hozircha xato bo‘lmagan.") } })
 
     # sahifalar
     $cSave.Add_Click({ Request-Job 'save' }); $cSend.Add_Click({ Show-Page 'Send' })
-    $bOpen.Add_Click({ Open-Folder }); $dOpen.Add_Click({ Open-Folder }); $b3u.Add_Click({ Open-3u }); $d3u.Add_Click({ Open-3u }); $dHome.Add_Click({ Show-Page 'Home' })
+    $bOpen.Add_Click({ Open-Folder }); $dOpen.Add_Click({ Open-Folder }); $dRetry.Add_Click({ Retry-Failed }); $b3u.Add_Click({ Open-3u }); $d3u.Add_Click({ Open-3u }); $dHome.Add_Click({ Show-Page 'Home' })
     if ($path3u) { try { if (-not $script:icon3u) { $script:icon3u = [XWin]::AppIcon($path3u, 64) }; if ($script:icon3u) { $i3u.Source = $script:icon3u; Vis $i3uF $false } } catch {} }
     else { Vis $b3u $false; Vis $sep3u $false; $bOpen.Tag = New-Object Windows.CornerRadius(12) }
     $bDir.Add_Click({ $p = Pick-Folder (L 'Папка с фото и видео' 'Rasm va videolar papkasi') $(if ($script:S.Last) { $script:S.Last } else { $script:S.Folder }); if ($p) { Set-Source @($p) } })
@@ -445,6 +522,7 @@ function Build-Window {
     $tAlbum.Text = $script:S.Album; $tAlbum.Add_LostFocus({ $script:S.Album = $tAlbum.Text; Save-Settings })
     $tAlbum.Add_TextChanged({ if ($script:page -eq 'Send') { $phHead.Text = $(if ($tAlbum.Text) { $tAlbum.Text } else { 'Xotira' }) } })
     $bSend.Add_Click({ $script:S.Album = $tAlbum.Text; Save-Settings; Request-Job 'send' })
+    try { $ver.Text = [string]$script:Version } catch {}
     $bPause.Add_Click({ Set-Pause (-not $script:pause) })
     $bStop.Add_Click({ $script:stop = $true; $pLeft.Text = (L 'Останавливаю' "To‘xtatilmoqda") }); $bCancel.Add_Click({ $script:stop = $true; $script:goHome = $true })
     $cmbPhone.Add_SelectionChanged({ if (-not $script:busy -and -not $script:filling -and $cmbPhone.SelectedIndex -ge 0) { $script:pick = $script:ids[$cmbPhone.SelectedIndex] } })
@@ -462,7 +540,13 @@ $script:srcFiles = @(); $script:srcSize = [double]0; $script:asked = @{}; $scrip
 $timer = New-Object Windows.Threading.DispatcherTimer; $timer.Interval = [TimeSpan]::FromMilliseconds(600)
 $timer.Add_Tick({ Set-Clock; if ($script:busy -or $script:inTick) { return }; $script:inTick = $true
     try {
-        if (-not $script:newVer -and $script:meTime) { $t = [IO.File]::GetLastWriteTimeUtc($script:me); if ($t -ne $script:meTime) { $script:newVer = $true; Vis $bUpd $true; [XMove]::Go($bUpd, $pOp, 0, 1, 320, 0, 'out') } }
+        if (-not $script:newVer -and $script:meTime) {
+            $t = [IO.File]::GetLastWriteTimeUtc($script:me)
+            if ($t -ne $script:meTime) {
+                $script:meTime = $t
+                if (Test-UpdateFile $script:me) { $script:newVer = $true; Vis $bUpd $true; [XMove]::Go($bUpd, $pOp, 0, 1, 320, 0, 'out') }
+            }
+        }
         Check-Phones
     } catch { Log "$_" } finally { $script:inTick = $false } })
 Wait-Engine
@@ -477,6 +561,8 @@ function Start-Intro {
     [XMove]::Go($rootG, $pOp, 0, 1, 240, 0, 'out'); [XMove]::Rise($phonePane, 150, .62, .76, 0); [XMove]::Rise($pgHome, 26, .55, 1, 90); [XMove]::Go($pgHome, $pOp, 0, 1, 320, 90, 'out')
     [XMove]::Rise($dawnU, 150, 1.5, 1, 160); [XMove]::Rise($hillAU, 70, 1, 1, 60); [XMove]::Rise($hillBU, 100, .9, 1, 30); [XMove]::Rise($hillCU, 130, .8, 1, 0); Set-Bob $true   # tong otadi
     $timer.Start(); if ($sp.Err) { Log "zastavka: $($sp.Err)" }
+    Save-RunningBackup
+    if ($script:S.Last) { Clear-PartFiles $script:S.Last }
     [void]$win.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::ApplicationIdle, [Action]{ Install-Shortcuts })
 }
 $script:intro = New-Object Windows.Threading.DispatcherTimer; $script:intro.Interval = [TimeSpan]::FromMilliseconds(15)

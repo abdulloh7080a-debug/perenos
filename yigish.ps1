@@ -47,7 +47,37 @@ try {
     $belgi = $null; $xato = $null; [void][Management.Automation.Language.Parser]::ParseInput($matn, [ref]$belgi, [ref]$xato)
     $nom = Join-Path $PSScriptRoot $(if ($sinov) { 'Xotira_sinov.ps1' } else { 'Xotira.ps1' })
     if ($xato.Count) { [IO.File]::WriteAllText("$nom.xato.txt", $matn); throw "Ошибка PowerShell в строке $($xato[0].Extent.StartLineNumber) файла $nom.xato.txt: $($xato[0].Message)" }
-    [IO.File]::WriteAllText($nom, $matn, (New-Object Text.UTF8Encoding($true)))   # BOM обязателен: без него PowerShell 5.1 портит кириллицу
+    $win = $false
+    try { $win = ([Environment]::OSVersion.Platform -eq 'Win32NT') } catch {}
+    if ($win) {
+        $id = [guid]::NewGuid().ToString('N')
+        $cs = Join-Path $env:TEMP "xotira-cs-$id.txt"
+        $ps = Join-Path $env:TEMP "xotira-cs-$id.ps1"
+        try {
+            [IO.File]::WriteAllText($cs, $kod, (New-Object Text.UTF8Encoding($true)))
+            $csEsc = $cs.Replace("'", "''")
+            $probe = @"
+`$ErrorActionPreference = 'Stop'
+`$code = [IO.File]::ReadAllText('$csEsc')
+Add-Type -TypeDefinition `$code -ReferencedAssemblies PresentationFramework, PresentationCore, WindowsBase, System.Xaml -IgnoreWarnings
+"@
+            [IO.File]::WriteAllText($ps, $probe, (New-Object Text.UTF8Encoding($true)))
+            $exe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+            if (-not (Test-Path -LiteralPath $exe)) { $exe = 'powershell.exe' }
+            $p = Start-Process -FilePath $exe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $ps) -Wait -PassThru -WindowStyle Hidden
+            if (-not $p -or $p.ExitCode -ne 0) { throw "C#: ошибка компиляции" }
+        } finally {
+            Remove-Item -LiteralPath $cs, $ps -Force -ErrorAction SilentlyContinue
+        }
+    } else { Write-Host 'C#: проверка компиляции пропущена (не Windows)' }
+    $tmpNom = "$nom.yangi"
+    [IO.File]::WriteAllText($tmpNom, $matn, (New-Object Text.UTF8Encoding($true)))   # BOM обязателен: без него PowerShell 5.1 портит кириллицу
+    if ([IO.File]::Exists($nom)) {
+        $bak = "$nom.oldingi"
+        try { [IO.File]::Replace($tmpNom, $nom, $bak) }
+        catch { Move-Item -LiteralPath $tmpNom -Destination $nom -Force }
+        Remove-Item -LiteralPath $bak -Force -ErrorAction SilentlyContinue
+    } else { [IO.File]::Move($tmpNom, $nom) }
     Write-Host "Готово: $nom"
 } catch { Write-Host "НЕ СОБРАНО. $($_.Exception.Message)" -ForegroundColor Red; exit 1 }
 

@@ -9,9 +9,10 @@ using System.Text.RegularExpressions;
 public class XPhone {
     readonly XDev d = new XDev(); readonly Queue<System.Action> q = new Queue<System.Action>(); readonly object key = new object();
     System.Threading.Thread lane; bool over, cut; volatile bool run, stop, rest; long moved; Exception fail; System.Windows.Threading.DispatcherFrame frame;
-    XItem[] items = new XItem[0]; string text = ""; double total, left;
+    XItem[] items = new XItem[0]; string text = ""; double total, left, pickFree;
     public string Id { get { return d.Id; } } public string Name { get { return d.Name; } } public string Model { get { return d.Model; } } public string Maker { get { return d.Maker; } } public string Serial { get { return d.Serial; } }
     public XItem[] Items { get { return items; } } public string Text { get { return text; } } public double Total { get { return total; } } public double Left { get { return left; } }
+    public double PickFree { get { return pickFree; } }
     public double Moved { get { return (double)System.Threading.Interlocked.Read(ref moved); } }
     public bool Cut { get { return cut; } }                      // oxirigacha o'qilmay to'xtatildi
     public bool Rest { get { return rest; } set { rest = value; } }   // pauza: fayl o'rtasida ham ishlaydi
@@ -47,6 +48,7 @@ public class XPhone {
     void Look() { items = d.Storages(); total = left = 0; if (items.Length > 0) { total = d.Capacity(items[0].Id); left = d.Free(items[0].Id); } }
     public void StartOpen(string id) { Begin(delegate { d.Open(id); try { Look(); } catch (Exception) { items = new XItem[0]; } }); }
     public void StartLook() { Begin(delegate { items = new XItem[0]; Look(); }); }
+    public void StartFree(string id) { Begin(delegate { pickFree = d.Free(id); }); }
     public void StartList(string id) {
         Begin(delegate {
             items = new XItem[0]; List<XItem> r = new List<XItem>(); d.BeginEnum(id);

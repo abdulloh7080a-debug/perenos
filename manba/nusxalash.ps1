@@ -57,6 +57,146 @@ function Get-ManifestPath([string]$base) {
     return (Join-Path $script:stateDir ((Clean-Name $base) + '.txt'))
 }
 
+function Get-PartPath([string]$target) {
+    $dir = [IO.Path]::GetDirectoryName($target)
+    $name = [IO.Path]::GetFileName($target)
+    return (Join-Path $dir ('.' + $name + '.xotira-part'))
+}
+
+function Clear-PartFiles([string]$dir) {
+    if (-not $dir -or -not (Test-Path -LiteralPath $dir)) { return }
+    foreach ($f in @(Get-ChildItem -LiteralPath $dir -Force -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*.xotira-part' })) {
+        try { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop } catch { Log (L "Не удалось удалить недописанный файл: $($f.FullName)" "Chala fayl o‘chirilmadi: $($f.FullName)") }
+    }
+}
+
+function Complete-Part([string]$part, [string]$target, [long]$expect) {
+    if (-not (Test-Path -LiteralPath $part)) { throw (L 'Недописанный файл не найден' 'Chala fayl topilmadi') }
+    $got = [long](Get-Item -LiteralPath $part -Force).Length
+    if ($expect -ge 0 -and $got -ne $expect) {
+        Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+        throw (L "Размер копии не совпал ($got вместо $expect)" "Nusxa hajmi mos kelmadi ($got / $expect)")
+    }
+    Move-Item -LiteralPath $part -Destination $target -ErrorAction Stop
+}
+
+function Get-PhoneMapPath { return (Join-Path $script:stateDir 'telefonlar.json') }
+
+function Read-PhoneMap {
+    $map = @{}
+    $p = Get-PhoneMapPath
+    try {
+        if (Test-Path -LiteralPath $p) {
+            $j = [IO.File]::ReadAllText($p) | ConvertFrom-Json
+            foreach ($x in @($j)) {
+                if ($x -and $x.id) { $map[[string]$x.id] = [string]$x.folder }
+            }
+        }
+    } catch { Log (L "Не удалось прочитать список телефонов: $_" "Telefonlar ro‘yxati o‘qilmadi: $_") }
+    return $map
+}
+
+function Save-PhoneMap($map) {
+    try {
+        New-Item -ItemType Directory -Force -Path $script:stateDir | Out-Null
+        $rows = @()
+        foreach ($k in @($map.Keys)) { $rows += [pscustomobject]@{ id = [string]$k; folder = [string]$map[$k] } }
+        [IO.File]::WriteAllText((Get-PhoneMapPath), ($rows | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
+    } catch { Log (L "Не удалось сохранить список телефонов: $_" "Telefonlar ro‘yxati saqlanmadi: $_") }
+}
+
+function Get-PhoneMapKey {
+    if ($script:ph -and $script:ph.Serial) { return [string]$script:ph.Serial }
+    $m = ''; $n = ''
+    if ($script:ph) { $m = [string]$script:ph.Model; $n = [string]$script:ph.Name }
+    return ($m + '|' + $n)
+}
+
+function Short-PhoneSuffix([string]$key) {
+    $clean = [regex]::Replace([string]$key, '[^A-Za-z0-9]', '')
+    if ($clean.Length -ge 4) { return $clean.Substring($clean.Length - 4) }
+    $sha = [Security.Cryptography.SHA1]::Create()
+    try {
+        $b = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes([string]$key))
+        return (([BitConverter]::ToString($b) -replace '-', '').Substring(0, 4).ToLower())
+    } finally { $sha.Dispose() }
+}
+
+# Папка: серийный номер -> имя в %LOCALAPPDATA%\Xotira. Одинаковое имя и другой номер получают короткий суффикс.
+function Get-SaveFolderName {
+    $key = Get-PhoneMapKey
+    $map = Read-PhoneMap
+    if ($map.ContainsKey($key) -and $map[$key]) { return [string]$map[$key] }
+    $baseName = Clean-Name $script:ph.Name
+    if (-not $baseName) { $baseName = Clean-Name (Get-PhoneTitle) }
+    if (-not $baseName) { $baseName = 'Android' }
+    $used = @{}
+    foreach ($v in @($map.Values)) { if ($v) { $used[([string]$v).ToLower()] = $true } }
+    $folder = $baseName
+    $taken = $used.ContainsKey($folder.ToLower())
+    if (-not $taken) {
+        foreach ($k in @($map.Keys)) { if ($k -ne $key -and ([string]$map[$k]).ToLower() -eq $folder.ToLower()) { $taken = $true; break } }
+    }
+    if ($taken) {
+        $suf = Short-PhoneSuffix $key
+        $folder = "$baseName ($suf)"
+        $n = 2
+        while ($used.ContainsKey($folder.ToLower())) { $folder = "$baseName ($suf-$n)"; $n++ }
+    }
+    $map[$key] = $folder
+    Save-PhoneMap $map
+    return $folder
+}
+
+function Get-PartialStorePath {
+    return (Join-Path $script:stateDir ('chala-' + (Clean-Name (Get-PhoneKey)) + '.txt'))
+}
+
+function Save-PartialName([string]$name) {
+    $p = Get-PartialStorePath
+    try {
+        New-Item -ItemType Directory -Force -Path $script:stateDir | Out-Null
+        if ($name) { [IO.File]::WriteAllText($p, $name, (New-Object System.Text.UTF8Encoding($false))) }
+        elseif (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }
+    } catch { Log (L "Не удалось запомнить недописанный файл: $_" "Chala fayl eslab qolinmadi: $_") }
+}
+
+function Read-PartialName {
+    $p = Get-PartialStorePath
+    try { if (Test-Path -LiteralPath $p) { return ([IO.File]::ReadAllText($p)).Trim() } } catch {}
+    return $null
+}
+
+function New-DoneKey($it) {
+    $sid = [string]$it.Store
+    if (-not $sid) { $sid = '0' }
+    return ('sid:' + $sid + '|' + [string]$it.Key).ToLower()
+}
+
+function Old-DoneKey($it) { return (Norm-Key ([string]$it.Key)) }
+
+function Test-DoneKey($it, $ctx) {
+    return ($ctx.Done.ContainsKey((New-DoneKey $it)) -or $ctx.Done.ContainsKey((Old-DoneKey $it)))
+}
+
+function Add-DoneKey($it, $ctx) {
+    $nk = New-DoneKey $it
+    [IO.File]::AppendAllText($ctx.Manifest, $nk + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
+    $ctx.Done[$nk] = $true
+    $ctx.Done[(Old-DoneKey $it)] = $true
+}
+
+function Get-BestStorage {
+    $best = $null; $bestFree = [double]-1
+    foreach ($s in @($script:storages)) {
+        $f = [double]0
+        try { $script:ph.StartFree($s.Id); Wait-Op $script:ph; $f = [double]$script:ph.PickFree } catch { $f = 0 }
+        if ($null -eq $best -or $f -gt $bestFree) { $best = $s; $bestFree = $f }
+    }
+    if (-not $best -and $script:storages.Count) { $best = $script:storages[0]; $bestFree = [double]$script:ph.Left }
+    return @{ St = $best; Free = $bestFree }
+}
+
 function Get-ExtraDir([string]$base) { return "$base - $ExtraDirName" }
 
 function Move-Unique([string]$src, [string]$dir, [string]$name) {
@@ -299,11 +439,11 @@ function Build-ICloudVcf([string]$dir) {
 function Collect-Media($exts) {
     $list  = New-Object System.Collections.ArrayList
     $stack = New-Object System.Collections.Stack
-    foreach ($s in $script:storages) { $stack.Push(@($s.Id, [string](Clean-Name $s.Name))) }
+    foreach ($s in $script:storages) { $stack.Push(@($s.Id, [string](Clean-Name $s.Name), [string]$s.Id)) }
     while ($stack.Count -gt 0) {
         Wait-Pause
         if ($script:stop) { break }
-        $pair = $stack.Pop(); $rel = $pair[1]
+        $pair = $stack.Pop(); $rel = $pair[1]; $store = $pair[2]
         Show-Wait (L "Ищу фото и видео" "Rasm va videolar qidirilmoqda") ((L "Найдено: $($list.Count)" "Topildi: $($list.Count)") + "`n$rel") 'on'
         $nx = 0
         foreach ($x in (Read-Folder $pair[0])) {
@@ -311,7 +451,7 @@ function Collect-Media($exts) {
             if (-not $x.Name) { continue }
             $cn = Clean-Name $x.Name
             if ($x.IsFolder) {
-                if ($SkipNames -notcontains $x.Name) { $stack.Push(@($x.Id, "$rel\$cn")) }
+                if ($SkipNames -notcontains $x.Name) { $stack.Push(@($x.Id, "$rel\$cn", $store)) }
                 continue
             }
             $ext = [IO.Path]::GetExtension($x.Name).ToLower()
@@ -319,7 +459,7 @@ function Collect-Media($exts) {
             if ($exts -contains $ext) { $kind = 'media' }
             elseif ($script:wantExtra) { $kind = Get-ExtraKind $x.Name $rel }
             if ($kind) {
-                [void]$list.Add([pscustomobject]@{ Id = $x.Id; Rel = $rel; Name = $cn; Size = $x.Size; Date = $x.Date; Key = "$rel\$cn|$($x.Size)"; Kind = $kind })
+                [void]$list.Add([pscustomobject]@{ Id = $x.Id; Rel = $rel; Name = $cn; Size = $x.Size; Date = $x.Date; Key = "$rel\$cn|$($x.Size)"; Kind = $kind; Store = $store })
             }
         }
     }
@@ -366,6 +506,7 @@ function Get-MediaDate([string]$path, [string]$name, [datetime]$fallback) {
 # ================= TELEFON -> KOMPYUTER =================
 
 function Save-One($it, $ctx) {
+    if (Test-DoneKey $it $ctx) { return $true }
     $tmp = Join-Path $ctx.Stage 'fayl.tmp'
     Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
     $p = $script:ph; $p.StartRead($it.Id, $tmp); Wait-Op $p $it.Size; $got = $p.Moved
@@ -374,26 +515,46 @@ function Save-One($it, $ctx) {
 
     if ($it.Kind -ne 'media') {
         New-Item -ItemType Directory -Force -Path $ctx.ExtraDir | Out-Null
-        Move-Item -LiteralPath $tmp -Destination (Get-UniquePath $ctx.ExtraDir $it.Name) -ErrorAction Stop
+        $target = Get-UniquePath $ctx.ExtraDir $it.Name
+        $part = Get-PartPath $target
+        Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+        Move-Item -LiteralPath $tmp -Destination $part -ErrorAction Stop
+        Complete-Part $part $target ([long]$got)
     } else {
         $real = Join-Path $ctx.Stage ('fayl' + [IO.Path]::GetExtension($it.Name))
         Remove-Item -LiteralPath $real -Force -ErrorAction SilentlyContinue
         Move-Item -LiteralPath $tmp -Destination $real -ErrorAction Stop
         $d = Get-MediaDate $real $it.Name $it.Date
         $target = Get-UniquePath $ctx.Base ($d.ToString('yyyy-MM-dd_HH-mm-ss') + '_' + $it.Name)
+        $part = Get-PartPath $target
+        Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
         $done = $false
         if ($ctx.AddDate) {
             # sanasi yo'q rasm (WhatsApp, skrinshot): nusxaga sana yoziladi - iPhone galereyasida ham tartib saqlanadi
             $skip = 0; $pre = $null
             try { $pre = [XExif]::Prefix($real, $d, [ref]$skip) } catch {}
-            if ($pre) { [XExif]::Copy($real, $target, $pre, $skip); Remove-Item -LiteralPath $real -Force; $done = $true }
+            if ($pre) {
+                try {
+                    [XExif]::Copy($real, $part, $pre, $skip)
+                    $expect = [long]$pre.Length + [long](Get-Item -LiteralPath $real -Force).Length - [long]$skip
+                    Complete-Part $part $target $expect
+                    Remove-Item -LiteralPath $real -Force
+                    $done = $true
+                } catch {
+                    Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+                    throw
+                }
+            }
         }
-        if (-not $done) { Move-Item -LiteralPath $real -Destination $target -ErrorAction Stop }
+        if (-not $done) {
+            $expect = [long](Get-Item -LiteralPath $real -Force).Length
+            Move-Item -LiteralPath $real -Destination $part -ErrorAction Stop
+            Complete-Part $part $target $expect
+        }
         $script:lastSaved = $target
         try { $f = Get-Item -LiteralPath $target -Force; $f.CreationTime = $d; $f.LastWriteTime = $d } catch {}
     }
-    [IO.File]::AppendAllText($ctx.Manifest, $it.Key + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
-    $ctx.Done[(Norm-Key $it.Key)] = $true
+    Add-DoneKey $it $ctx
     return $true
 }
 
@@ -404,12 +565,14 @@ function Do-Save {
     if (-not (Wait-Phone '' (L "Жду телефон" "Telefon kutilmoqda"))) { return }
 
     $key = Get-PhoneKey; $title = Get-PhoneTitle
-    $phone = Clean-Name $script:ph.Name
+    $phone = Get-SaveFolderName
     $root = $script:S.Folder
     $base = Join-Path $root $phone
     try { New-Item -ItemType Directory -Force -Path $base -ErrorAction Stop | Out-Null }
     catch { Msg (L "Не удалось создать папку:`n$base" "Papkani yaratib bo'lmadi:`n$base"); return }
     $script:lastFolder = $base
+    Clear-PartFiles $base
+    Clear-PartFiles (Get-ExtraDir $base)
     $ctx = @{ Base = $base; Stage = (Join-Path $root '.xotira_tmp'); Manifest = (Get-ManifestPath $base); ExtraDir = (Get-ExtraDir $base); Done = @{}; AddDate = [bool]$script:S.AddDate }
     Remove-Item -LiteralPath $ctx.Stage -Recurse -Force -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force -Path $ctx.Stage | Out-Null
@@ -419,7 +582,12 @@ function Do-Save {
         [void](Update-PhoneFolder $base)
         # papka bo'shatilgan bo'lsa - hammasini qaytadan olish
         if (-not (Get-ChildItem -LiteralPath $base -File | Select-Object -First 1) -and -not (Test-Path -LiteralPath $ctx.ExtraDir)) { Remove-Item -LiteralPath $ctx.Manifest -Force -ErrorAction SilentlyContinue }
-        if (Test-Path -LiteralPath $ctx.Manifest) { foreach ($l in [IO.File]::ReadAllLines($ctx.Manifest)) { if ($l) { $ctx.Done[(Norm-Key $l)] = $true } } }
+        if (Test-Path -LiteralPath $ctx.Manifest) {
+            foreach ($l in [IO.File]::ReadAllLines($ctx.Manifest)) {
+                if (-not $l) { continue }
+                if ($l.StartsWith('sid:')) { $ctx.Done[$l.ToLower()] = $true } else { $ctx.Done[(Norm-Key $l)] = $true }
+            }
+        }
 
         while (-not $script:stop) {
             $lost = $false; $failed = @()
@@ -427,7 +595,7 @@ function Do-Save {
             try { $list = Collect-Media $exts } catch { if (Test-Alive) { throw }; $lost = $true }
             if ($script:stop) { break }
             if (-not $lost) {
-                $work = @($list | Where-Object { -not $ctx.Done.ContainsKey((Norm-Key $_.Key)) })
+                $work = @($list | Where-Object { -not (Test-DoneKey $_ $ctx) })
                 $total = $list.Count
                 if ($first) { $had = $total - $work.Count; $first = $false }
                 $need = [double]0; foreach ($x in $work) { $need += $x.Size }
@@ -442,12 +610,17 @@ function Do-Save {
                     $i++; Show-Current $i $work.Count $it
                     $good = $false; $why = ''
                     try { $good = Save-One $it $ctx } catch { $why = [string]$_ }
-                    if (-not $good -and -not $script:stop -and $failed.Count -lt 5 -and (Test-Alive)) { $why = ''; [XDev]::Hold = $true; try { $good = Save-One $it $ctx } catch { $why = [string]$_ } }
+                    if (-not $good -and -not $script:stop -and $failed.Count -lt 5 -and (Test-Alive)) {
+                        if (Test-DoneKey $it $ctx) { $good = $true; $why = '' }
+                        else { $why = ''; [XDev]::Hold = $true; try { $good = Save-One $it $ctx } catch { $why = [string]$_ } }
+                    }
                     if ($script:stop -and -not $good) { break }
                     if ($good) { $ok++; Complete-Current $it 'ok'; if ($it.Kind -eq 'media') { Show-Preview $script:lastSaved }; continue }
                     Complete-Current $it 'err'
                     if (-not (Test-Alive)) { $lost = $true; break }
-                    $failed += $it; Log "$($it.Rel)\$($it.Name): $why"
+                    if (-not $why) { $why = (L 'Не удалось скопировать' 'Nusxalanmadi') }
+                    $failed += [pscustomobject]@{ Rel = $it.Rel; Name = $it.Name; Size = $it.Size; Why = $why }
+                    Log "$($it.Rel)\$($it.Name): $why"
                 }
             }
             if (-not $lost) { break }
@@ -513,24 +686,28 @@ function Do-Send {
     if (-not (Wait-Phone '' (L "Подключите телефон. Файлы готовы: $($list.Count). Запись начнётся сама." "Telefonni ulang. Fayllar tayyor: $($list.Count) ta. Yozish o‘zi boshlanadi."))) { return }
 
     $key = Get-PhoneKey; $title = Get-PhoneTitle
-    $ok = 0; $skipN = 0; $failed = @(); $i = 0; $partial = $null; $check = $true
+    $ok = 0; $skipN = 0; $failed = @(); $i = 0; $partial = Read-PartialName; $check = $true
     $need = [double]0; foreach ($x in $list) { $need += $x.Size }
     Start-Progress (L "Записываю на $title" "$title ga yozilmoqda") $list
     while (-not $script:stop) {
         $lost = $false
         try {
-            $st = $script:storages[0]
+            $pick = Get-BestStorage
+            $st = $pick.St
             $dcim = Get-PhoneFolder $st.Id 'DCIM'
             $folder = Get-PhoneFolder $dcim $album
             $names = @{}
             foreach ($x in (Read-Folder $folder)) {
                 if ($x.IsFolder) { continue }
-                if ($partial -and $x.Name -eq $partial) { try { $script:ph.StartRemove($x.Id); Wait-Op $script:ph } catch {}; continue }   # uzilganda chala qolgan o'z faylimiz
+                if ($partial -and $x.Name -eq $partial) {
+                    try { $script:ph.StartRemove($x.Id); Wait-Op $script:ph; $partial = $null; Save-PartialName $null } catch {}
+                    continue
+                }   # uzilganda chala qolgan o'z faylimiz
                 $names[$x.Name.ToLower()] = [double]$x.Size
             }
             if ($i -eq 0) {
                 $have = [double]0; foreach ($x in $list) { $s = $names[$x.Name.ToLower()]; if ($null -ne $s -and ($s -eq $x.Size -or $s -eq $x.Orig)) { $have += $x.Size } }
-                [void](Get-StorageList); $free = $script:ph.Left
+                $free = [double]$pick.Free
                 if ($free -gt 0 -and $need - $have + 300MB -gt $free) { Msg (L "На телефоне не хватает места.`nНужно: $(Fmt-Size ($need - $have))`nСвободно: $(Fmt-Size $free)" "Telefonda joy yetmaydi.`nKerak: $(Fmt-Size ($need - $have))`nBo'sh: $(Fmt-Size $free)"); return }
             }
         } catch { if (Test-Alive) { throw }; $lost = $true }
@@ -549,11 +726,11 @@ function Do-Send {
                 $it.Target = "$b ($k)$e"
             }
             if ($same) { $skipN++; $i++; Complete-Current $it 'skip'; continue }
-            $why = ''; $partial = $it.Target
+            $why = ''; $partial = $it.Target; Save-PartialName $partial
             Show-Preview $it.Path
             try { Send-One $it $folder } catch { $why = [string]$_ ; if (-not $why) { $why = '?' } }
             if (-not $why) {
-                $names[$it.Target.ToLower()] = $it.Size; $partial = $null
+                $names[$it.Target.ToLower()] = $it.Size; $partial = $null; Save-PartialName $null
                 $ok++; $i++; Complete-Current $it 'ok'
                 if ($check) {
                     $check = $false
@@ -562,7 +739,14 @@ function Do-Send {
                 continue
             }
             if (-not (Test-Alive)) { $lost = $true; Set-RowState 'err' (L 'Прервано' 'Uzildi'); break }
-            $partial = $null; $failed += $it; $i++; Complete-Current $it 'err'; Log "$($it.Name): $why"
+            try {
+                foreach ($x in (Read-Folder $folder)) {
+                    if ($partial -and $x.Name -eq $partial) { try { $script:ph.StartRemove($x.Id); Wait-Op $script:ph; $partial = $null; Save-PartialName $null } catch {}; break }
+                }
+            } catch {}
+            if (-not $why) { $why = (L 'Не удалось записать' 'Yozilmadi') }
+            $failed += [pscustomobject]@{ Rel = $it.Rel; Name = $it.Name; Size = $it.Size; Why = $why }
+            $i++; Complete-Current $it 'err'; Log "$($it.Name): $why"
         }
         if (-not $lost) { break }
         Close-Phone; Update-DeviceCard

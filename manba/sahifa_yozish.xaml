@@ -5,12 +5,12 @@
       Text="[[Что записать на телефон?||Telefonga nimani yozamiz?]]"/>
   <TextBlock x:Name="srcS" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0"
       Text="[[Можно просто перетащить папку или файлы в это окно.||Papka yoki fayllarni shu oynaga tortib tashlasa ham bo‘ladi.]]"/>
-  <Border x:Name="drop" CornerRadius="14" BorderThickness="2" BorderBrush="Transparent" Margin="-2,24,-2,0">
-    <Border Background="@Card@" CornerRadius="12">
+  <Border x:Name="drop" CornerRadius="18" BorderThickness="2" BorderBrush="Transparent" Margin="-2,24,-2,0">
+    <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Button x:Name="bDir" Style="{StaticResource Row}" MinHeight="54"
             AutomationProperties.Name="[[Выбрать папку||Papka tanlash]]">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -34,7 +34,7 @@
         <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
         <Button x:Name="bFiles" Style="{StaticResource Row}" MinHeight="54"
             AutomationProperties.Name="[[Выбрать отдельные файлы||Alohida fayllarni tanlash]]">
-          <Button.Tag><CornerRadius>0,0,12,12</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>0,0,16,16</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -59,7 +59,7 @@
       </StackPanel>
     </Border>
   </Border>
-  <Border Background="@Card@" CornerRadius="12" Margin="0,22,0,0" Padding="16,8" MinHeight="54">
+  <Border Style="{StaticResource Surf}" Margin="0,18,0,0" Padding="16,10" MinHeight="58">
     <DockPanel>
       <TextBox x:Name="tAlbum" DockPanel.Dock="Right" Width="250" MaxLength="40" VerticalAlignment="Center"
           AutomationProperties.Name="[[Название альбома||Albom nomi]]"/>
