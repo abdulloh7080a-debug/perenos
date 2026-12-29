@@ -31,7 +31,7 @@
   </Border>
   <Border x:Name="dErrBox" Background="@Card@" CornerRadius="12" Padding="16,12" Margin="0,16,0,0"
       Visibility="Collapsed">
-    <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
       <TextBlock x:Name="dErr" Foreground="@Red@" FontSize="13" TextWrapping="Wrap"/>
     </ScrollViewer>
   </Border>
@@ -39,6 +39,8 @@
   <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
     <Button x:Name="dOpen" Style="{StaticResource Primary}" Padding="26,0"
         Content="[[Открыть папку||Papkani ochish]]" Margin="0,0,10,0"/>
+    <Button x:Name="dRetry" Style="{StaticResource Soft}" Height="48"
+        Content="[[Повторить неудавшиеся||Qayta urinish]]" Margin="0,0,10,0" Visibility="Collapsed"/>
     <Button x:Name="d3u" Style="{StaticResource Soft}" Height="48" Content="[[Открыть 3uTools||3uTools’ni ochish]]"
         Margin="0,0,10,0"/>
     <Button x:Name="dHome" Style="{StaticResource Soft}" Height="48" Content="[[Готово||Tayyor]]"/>

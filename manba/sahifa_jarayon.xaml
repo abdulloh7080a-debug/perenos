@@ -197,15 +197,15 @@
               </DataTrigger>
               <DataTrigger Binding="{Binding State}" Value="ok">
                 <Setter TargetName="i" Property="Data" Value="M4.8,12.8 L9.8,17.6 L19.4,6.8"/>
-                <Setter TargetName="d" Property="Fill" Value="#34C759"/>
+                <Setter TargetName="d" Property="Fill" Value="@Ok@"/>
               </DataTrigger>
               <DataTrigger Binding="{Binding State}" Value="skip">
                 <Setter TargetName="i" Property="Data" Value="M4.8,12.8 L9.8,17.6 L19.4,6.8"/>
-                <Setter TargetName="d" Property="Fill" Value="#8E8E93"/>
+                <Setter TargetName="d" Property="Fill" Value="@Skip@"/>
               </DataTrigger>
               <DataTrigger Binding="{Binding State}" Value="err">
                 <Setter TargetName="i" Property="Data" Value="M6.4,6.4 L17.6,17.6 M17.6,6.4 L6.4,17.6"/>
-                <Setter TargetName="d" Property="Fill" Value="#FF3B30"/>
+                <Setter TargetName="d" Property="Fill" Value="@Bad@"/>
                 <Setter TargetName="s" Property="Foreground" Value="@Red@"/>
               </DataTrigger>
             </DataTemplate.Triggers>
