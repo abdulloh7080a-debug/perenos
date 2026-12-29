@@ -1,0 +1,331 @@
+<!-- Страница настроек -->
+<ScrollViewer x:Name="pgSet" Grid.ColumnSpan="2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"
+    Focusable="False">
+  <ScrollViewer.RenderTransform><TranslateTransform/></ScrollViewer.RenderTransform>
+  <StackPanel Width="640" Margin="0,6,0,36">
+    <TextBlock Style="{StaticResource H1}" Text="[[Настройки||Sozlamalar]]" Margin="0,0,0,18"/>
+    <Border Background="@Card@" CornerRadius="12">
+      <StackPanel>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_til#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Язык||Til]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <Border Background="@Seg@" CornerRadius="9" Padding="2">
+                <Grid>
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Border x:Name="thLang" CornerRadius="7" Background="@SegSel@">
+                      <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                    </Border>
+                  </Grid>
+                  <UniformGrid Rows="1">
+                    <Button x:Name="sUz" Style="{StaticResource Seg}" Content="O‘zbekcha"/>
+                    <Button x:Name="sRu" Style="{StaticResource Seg}" Content="Русский"/>
+                  </UniformGrid>
+                </Grid>
+              </Border>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_korinish#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Оформление||Ko‘rinish]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <Border Background="@Seg@" CornerRadius="9" Padding="2">
+                <Grid>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="thTheme" CornerRadius="7" Background="@SegSel@">
+                      <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                    </Border>
+                  </Grid>
+                  <UniformGrid Rows="1">
+                    <Button x:Name="tL" Style="{StaticResource Seg}" Content="[[Светлое||Yorug‘]]"/>
+                    <Button x:Name="tD" Style="{StaticResource Seg}" Content="[[Тёмное||Qorong‘i]]"/>
+                    <Button x:Name="tA" Style="{StaticResource Seg}" Content="Windows"/>
+                  </UniformGrid>
+                </Grid>
+              </Border>
+            </ContentControl>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+    <TextBlock Style="{StaticResource Mu}" FontSize="13" Text="[[Сохранение на компьютер||Kompyuterga saqlash]]"
+        Margin="16,26,16,7"/>
+    <Border Background="@Card@" CornerRadius="12">
+      <StackPanel>
+        <Button x:Name="bDst" Style="{StaticResource Row}" MinHeight="52"
+            AutomationProperties.Name="[[Папка для сохранения||Saqlash papkasi]]">
+          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_papka#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Папка||Papka]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <TextBlock x:Name="dstT" Style="{StaticResource Mu}" FontSize="15" TextWrapping="NoWrap"
+                  TextTrimming="CharacterEllipsis" MaxWidth="360"/>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+              <!--#strelka#-->
+            </ContentControl>
+          </Grid>
+        </Button>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_rasm#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Фото||Rasmlar]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kPhoto" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Фото||Rasmlar]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_video#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Видео||Videolar]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kVideo" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Видео||Videolar]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_kontakt#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Контакты и SMS||Kontaktlar va SMS]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kExtra" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Контакты и SMS||Kontaktlar va SMS]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_sana#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Дописывать дату в копии||Nusxaga sana yozish]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kDate" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Дописывать дату||Sana yozish]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+    <TextBlock Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17"
+        Text="[[У фото из WhatsApp и скриншотов часто нет даты съёмки. С ней они встанут на iPhone по порядку. Оригиналы на телефоне не меняются.||WhatsApp rasmlari va skrinshotlarda ko‘pincha sana bo‘lmaydi. Sana yozilsa, iPhone’da tartib bilan turadi. Telefondagi asl nusxa o‘zgarmaydi.]]"
+        Margin="16,7,16,0"/>
+    <TextBlock Style="{StaticResource Mu}" FontSize="13" Text="[[При работе||Ish paytida]]" Margin="16,22,16,7"/>
+    <Border Background="@Card@" CornerRadius="12">
+      <StackPanel>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_kabel#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock
+                    Text="[[Спрашивать, что делать, при подключении||Telefon ulanganda nima qilishni so‘rash]]"
+                    FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kAsk" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Спрашивать при подключении||Ulanganda so‘rash]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_ochish#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Открывать папку после сохранения||Saqlangach papkani ochish]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kOpen" Style="{StaticResource Switch}"
+                  AutomationProperties.Name="[[Открывать папку||Papkani ochish]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_ovoz#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Звук по окончании||Tugaganda ovoz]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <CheckBox x:Name="kSound" Style="{StaticResource Switch}" AutomationProperties.Name="[[Звук||Ovoz]]"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+    <Border Height="22"/>
+    <Border Background="@Card@" CornerRadius="12">
+      <StackPanel>
+        <Button x:Name="bLog" Style="{StaticResource Row}" MinHeight="52">
+          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_jurnal#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Журнал ошибок||Xatolar jurnali]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+              <!--#strelka#-->
+            </ContentControl>
+          </Grid>
+        </Button>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Border MinHeight="52" Padding="16,9">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30"><!--#logotip#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Версия||Versiya]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+              <TextBlock x:Name="ver" Style="{StaticResource Mu}" FontSize="15" Text="5.1"/>
+            </ContentControl>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>

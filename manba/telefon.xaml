@@ -1,0 +1,201 @@
+<!-- Телефон слева: корпус, кабель и пять экранов (scLock, scAsk, scGrid, scPhoto, scDone) -->
+<Viewbox x:Name="phonePane" Stretch="Uniform" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+    Margin="20,14,0,0" MaxHeight="690">
+  <Canvas Width="300" Height="610" ClipToBounds="False">
+    <Canvas x:Name="cab">
+      <Canvas.RenderTransform>
+        <TransformGroup>
+          <TranslateTransform x:Name="plugT" Y="0"/>
+          <TranslateTransform x:Name="plugB"/>
+        </TransformGroup>
+      </Canvas.RenderTransform>
+      <Path Data="M150,522 C150,566 148,580 166,606 C182,628 214,640 214,700" Stroke="@Cable@" StrokeThickness="8"/>
+      <Path x:Name="flowP" Data="M150,522 C150,566 148,580 166,606 C182,628 214,640 214,700" Stroke="@Btn@"
+          StrokeThickness="4.4" StrokeDashArray="0.1 3.4" StrokeDashCap="Round" StrokeStartLineCap="Round"
+          Visibility="Collapsed"/>
+      <Rectangle Canvas.Left="139" Canvas.Top="455" Width="22" Height="24" RadiusX="3" RadiusY="3">
+        <Rectangle.Fill>
+          <LinearGradientBrush EndPoint="1,0">
+            <GradientStop Color="#9FA3AB"/>
+            <GradientStop Color="#ECEEF1" Offset=".5"/>
+            <GradientStop Color="#9FA3AB" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <Rectangle Canvas.Left="131" Canvas.Top="477" Width="38" Height="36" RadiusX="8" RadiusY="8" Fill="@Plug@"/>
+      <Rectangle Canvas.Left="142" Canvas.Top="510" Width="16" Height="14" RadiusX="4" RadiusY="4" Fill="@Plug@"/>
+    </Canvas>
+    <Canvas x:Name="flyL"/>
+    <Ellipse x:Name="zap" Canvas.Left="105" Canvas.Top="421" Width="90" Height="90" Stroke="@Accent@"
+        StrokeThickness="5" Opacity="0" RenderTransformOrigin=".5,.5"/>
+    <Canvas x:Name="phBody">
+      <Canvas.RenderTransform><RotateTransform CenterX="150" CenterY="440"/></Canvas.RenderTransform>
+      <Rectangle Canvas.Left="46" Canvas.Top="18" Width="208" Height="444" RadiusX="34" RadiusY="34" Fill="#3A3A3C">
+        <Rectangle.Effect>
+          <DropShadowEffect BlurRadius="38" ShadowDepth="12" Direction="270" Opacity="@Shade@"/>
+        </Rectangle.Effect>
+      </Rectangle>
+      <Rectangle Canvas.Left="257" Canvas.Top="118" Width="5.5" Height="64" RadiusX="2" RadiusY="2" Fill="#8B8F98"/>
+      <Rectangle Canvas.Left="257" Canvas.Top="200" Width="5.5" Height="38" RadiusX="2" RadiusY="2" Fill="#8B8F98"/>
+      <Rectangle Canvas.Left="40" Canvas.Top="10" Width="220" Height="456" RadiusX="36" RadiusY="36">
+        <Rectangle.Fill>
+          <LinearGradientBrush EndPoint="1,1">
+            <GradientStop Color="#C9CCD3"/>
+            <GradientStop Color="#8D919A" Offset=".3"/>
+            <GradientStop Color="#C3C6CD" Offset=".6"/>
+            <GradientStop Color="#777B84" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <Rectangle Canvas.Left="43" Canvas.Top="13" Width="214" Height="450" RadiusX="33" RadiusY="33" Fill="#08080A"/>
+      <Canvas Canvas.Left="49" Canvas.Top="19" Width="202" Height="438">
+        <Canvas.Clip><RectangleGeometry Rect="0,0,202,438" RadiusX="27" RadiusY="27"/></Canvas.Clip>
+        <Canvas x:Name="scLock">
+          <Rectangle Canvas.Left="0" Canvas.Top="0" Width="202" Height="438" RadiusX="0" RadiusY="0">
+            <Rectangle.Fill>
+              <LinearGradientBrush EndPoint="0,1">
+                <GradientStop Color="#0E3A4C"/>
+                <GradientStop Color="#1F6E78" Offset=".42"/>
+                <GradientStop Color="#8CC3A8" Offset=".66"/>
+                <GradientStop Color="#FAD19B" Offset=".8"/>
+              </LinearGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <Canvas x:Name="dawn">
+            <Canvas x:Name="dawnU">
+              <Ellipse Canvas.Left="90" Canvas.Top="254" Width="92" Height="92" Fill="#33FFF0CC"/>
+              <Ellipse Canvas.Left="109" Canvas.Top="273" Width="54" Height="54" Fill="#FFF1CF"/>
+            </Canvas>
+          </Canvas>
+          <Canvas x:Name="hillA">
+            <Canvas x:Name="hillAU">
+              <Path
+                  Data="M-24,330 C0,318 14,312 28,308 C46,296 54,296 70,306 C92,318 104,286 128,300 C152,314 170,300
+                    202,284 C212,279 222,276 230,274 V470 H-24 Z" Fill="#4C9A92"/>
+            </Canvas>
+          </Canvas>
+          <Canvas x:Name="hillB">
+            <Canvas x:Name="hillBU">
+              <Path
+                  Data="M-24,374 C-8,362 10,348 26,340 C48,328 68,330 92,346 C122,366 160,344 202,326 C212,322
+                    222,320 230,318 V470 H-24 Z" Fill="#23666B"/>
+            </Canvas>
+          </Canvas>
+          <Canvas x:Name="hillC">
+            <Canvas x:Name="hillCU">
+              <Path
+                  Data="M-24,412 C-6,402 14,390 40,380 C70,370 96,378 120,388 C150,400 178,392 202,380 C212,376
+                    222,372 230,370 V470 H-24 Z" Fill="#0D3B46"/>
+            </Canvas>
+          </Canvas>
+          <TextBlock x:Name="phTime" Text="17:21" Width="202" TextAlignment="Center" Canvas.Top="62"
+              FontFamily="{StaticResource Disp}" FontSize="50" FontWeight="SemiBold" Foreground="White"/>
+          <TextBlock x:Name="phDate" Text="[[понедельник, 28 декабря||dushanba, 28-dekabr]]" Width="202"
+              TextAlignment="Center" Canvas.Top="126" FontSize="12.5" Foreground="White"/>
+        </Canvas>
+        <Canvas x:Name="scAsk" Visibility="Collapsed">
+          <!--#manzara#-->
+          <Rectangle Canvas.Left="0" Canvas.Top="0" Width="202" Height="438" RadiusX="0" RadiusY="0"
+              Fill="#80061A22"/>
+          <Border Canvas.Left="13" Canvas.Top="150" Width="176" CornerRadius="22" Background="White"
+              Padding="16,15,16,7">
+            <StackPanel>
+              <TextBlock Text="[[Разрешить доступ к данным телефона?||Telefon ma’lumotlariga ruxsat berilsinmi?]]"
+                  FontSize="13" FontWeight="SemiBold" Foreground="#111111" TextWrapping="Wrap"
+                  TextAlignment="Center"/>
+              <TextBlock Text="[[Компьютер увидит фото и видео||Kompyuter rasm va videolarni ko‘radi]]"
+                  FontSize="10.5" Foreground="#6B6B70" TextWrapping="Wrap" TextAlignment="Center" Margin="0,5,0,9"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <TextBlock Text="[[Нет||Yo‘q]]" FontSize="11.5" Foreground="#6B6B70" HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+                <Border x:Name="askBtn" Grid.Column="1" CornerRadius="11" Background="#0A7AFF" Padding="0,6"
+                    Margin="0,2,0,4">
+                  <TextBlock Text="[[Разрешить||Ruxsat]]" FontSize="11.5" FontWeight="SemiBold" Foreground="White"
+                      HorizontalAlignment="Center"/>
+                </Border>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </Canvas>
+        <Canvas x:Name="scGrid" Visibility="Collapsed">
+          <Rectangle Canvas.Left="0" Canvas.Top="0" Width="202" Height="438" RadiusX="0" RadiusY="0" Fill="White"/>
+          <TextBlock x:Name="phClock" Text="17:21" Canvas.Left="18" Canvas.Top="10" FontSize="9.5"
+              FontWeight="SemiBold" Foreground="#111111"/>
+          <TextBlock x:Name="phHead" Text="[[Галерея||Galereya]]" Canvas.Left="13" Canvas.Top="34" Width="176"
+              FontFamily="{StaticResource Disp}" FontSize="19" FontWeight="Bold" Foreground="#111111"
+              TextTrimming="CharacterEllipsis"/>
+          <WrapPanel x:Name="phMini" Canvas.Left="4" Canvas.Top="68" Width="200">
+            <Canvas Width="66" Height="66"><!--#rasm_tog#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_shom#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_gul#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_dengiz#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_daraxt#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_ovqat#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_tun#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_odam#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_mashina#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_shom#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_tog#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_dengiz#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_gul#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_mashina#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_daraxt#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_ovqat#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_odam#--></Canvas>
+            <Canvas Width="66" Height="66"><!--#rasm_tun#--></Canvas>
+          </WrapPanel>
+          <WrapPanel x:Name="phReal" Canvas.Left="4" Canvas.Top="68" Width="200" Visibility="Collapsed"/>
+        </Canvas>
+        <Canvas x:Name="scPhoto" Visibility="Collapsed">
+          <Rectangle Canvas.Left="0" Canvas.Top="0" Width="202" Height="438" RadiusX="0" RadiusY="0" Fill="#000000"/>
+          <Viewbox Canvas.Left="70" Canvas.Top="186" Width="62" Height="62" Opacity=".28">
+            <Viewbox.Style>
+              <Style TargetType="Viewbox">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Source, ElementName=prev}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Viewbox.Style>
+            <Canvas Width="24" Height="24">
+              <Path Fill="White"
+                  Data="F0 M6.0,4.6 H18.0 A3.2,3.2 0 0 1 21.2,7.8 V16.2 A3.2,3.2 0 0 1 18.0,19.4 H6.0 A3.2,3.2 0 0 1
+                    2.8,16.2 V7.8 A3.2,3.2 0 0 1 6.0,4.6 Z"/>
+              <Path Fill="Black" Data="M6.25,9.4 a1.75,1.75 0 1,0 3.5,0 a1.75,1.75 0 1,0 -3.5,0 Z"/>
+              <Path Fill="Black"
+                  Data="M5.1,16.1 L8.9,12.5 Q9.5,12 10.1,12.5 L12,14.3 L15.1,10.9 Q15.8,10.2 16.5,10.9 L18.9,13.6
+                    V15.9 Q18.9,17 17.8,17 H6 Q5.1,17 5.1,16.1 Z"/>
+            </Canvas>
+          </Viewbox>
+          <Image x:Name="prevOld" Width="202" Height="438" Stretch="Uniform"
+              RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Image x:Name="prev" Width="202" Height="438" Stretch="Uniform"
+              RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Canvas>
+        <Canvas x:Name="scDone" Visibility="Collapsed">
+          <!--#manzara#-->
+          <Grid x:Name="dBox" Canvas.Left="55" Canvas.Top="128" Width="92" Height="92" RenderTransformOrigin=".5,.5">
+            <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+            <Ellipse x:Name="dDot" Fill="#34C759"/>
+            <Viewbox Width="48" Height="48">
+              <Canvas Width="24" Height="24">
+                <Path x:Name="dPath" Data="M4.8,12.8 L9.8,17.6 L19.4,6.8" Stroke="White" StrokeThickness="2.6"
+                    StrokeDashArray="9 9" StrokeDashCap="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                    StrokeLineJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+          </Grid>
+        </Canvas>
+        <Canvas Panel.ZIndex="9">
+          <Path Data="M0,0 H92 L-40,300 H0 Z" Fill="#0DFFFFFF"/>
+          <Ellipse Canvas.Left="95.4" Canvas.Top="9.4" Width="11.2" Height="11.2" Fill="#050506"/>
+          <Ellipse Canvas.Left="98.4" Canvas.Top="12.4" Width="5.2" Height="5.2" Fill="#16263F"/>
+        </Canvas>
+      </Canvas>
+    </Canvas>
+    <Canvas x:Name="partyL"/>
+  </Canvas>
+</Viewbox>

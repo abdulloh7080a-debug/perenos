@@ -1,0 +1,131 @@
+<!-- Главная страница -->
+<StackPanel x:Name="pgHome" VerticalAlignment="Center" MaxWidth="640">
+  <TextBlock x:Name="hTitle" Style="{StaticResource H1}" Text="[[Подключите телефон||Telefonni ulang]]"/>
+  <TextBlock x:Name="hSub" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0"
+      Text="[[Любой Android: Samsung, Xiaomi, Honor. Вставьте кабель и разблокируйте экран.||Istalgan Android: Samsung, Xiaomi, Honor. Kabelni ulang va ekran qulfini oching.]]"/>
+  <StackPanel x:Name="hStore" Margin="0,14,0,0" Visibility="Collapsed">
+    <ProgressBar x:Name="hBar" Maximum="100" Height="10"/>
+    <TextBlock x:Name="hFree" Style="{StaticResource Mu}" FontSize="13" Margin="0,7,0,0"/>
+  </StackPanel>
+  <ComboBox x:Name="cmbPhone" Margin="0,14,0,0" HorizontalAlignment="Left" MinWidth="240" Visibility="Collapsed"/>
+  <Border Background="@Card@" CornerRadius="12" Margin="0,26,0,0">
+    <StackPanel>
+      <Button x:Name="cSave" Style="{StaticResource Row}" MinHeight="72"
+          AutomationProperties.Name="[[Сохранить фото на компьютер||Rasmlarni kompyuterga saqlash]]">
+        <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Viewbox Width="38" Height="38" VerticalAlignment="Center"><!--#belgi_saqlash#--></Viewbox>
+          <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="[[Сохранить фото на компьютер||Rasmlarni kompyuterga saqlash]]" FontSize="15.5"
+                  TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="cSaveS" Text="D:\" Style="{StaticResource Mu}" FontSize="13" Margin="0,2,0,0"
+                  TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </ContentControl>
+          <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+            <!--#strelka#-->
+          </ContentControl>
+        </Grid>
+      </Button>
+      <Border Height="1" Background="@Line@" Margin="68,0,0,0"/>
+      <Button x:Name="cSend" Style="{StaticResource Row}" MinHeight="72"
+          AutomationProperties.Name="[[Записать фото на телефон||Rasmlarni telefonga yozish]]">
+        <Button.Tag><CornerRadius>0,0,12,12</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Viewbox Width="38" Height="38" VerticalAlignment="Center"><!--#belgi_yozish#--></Viewbox>
+          <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="[[Записать фото на телефон||Rasmlarni telefonga yozish]]" FontSize="15.5"
+                  TextTrimming="CharacterEllipsis"/>
+              <TextBlock
+                  Text="[[Из папки на компьютере прямо в Галерею||Kompyuterdagi papkadan to‘g‘ri Galereyaga]]"
+                  Style="{StaticResource Mu}" FontSize="13" Margin="0,2,0,0" TextWrapping="NoWrap"
+                  TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </ContentControl>
+          <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+            <!--#strelka#-->
+          </ContentControl>
+        </Grid>
+      </Button>
+    </StackPanel>
+  </Border>
+  <Border Background="@Card@" CornerRadius="12" Margin="0,22,0,0">
+    <StackPanel>
+      <Button x:Name="bOpen" Style="{StaticResource Row}" MinHeight="50"
+          AutomationProperties.Name="[[Сохранённые фото||Saqlangan rasmlar]]">
+        <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_papka#--></Viewbox>
+          <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="[[Сохранённые фото||Saqlangan rasmlar]]" FontSize="15.5"
+                  TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </ContentControl>
+          <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
+            <TextBlock x:Name="rS" Style="{StaticResource Mu}" FontSize="14.5" TextWrapping="NoWrap"
+                TextTrimming="CharacterEllipsis" MaxWidth="260"/>
+          </ContentControl>
+          <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+            <!--#strelka#-->
+          </ContentControl>
+        </Grid>
+      </Button>
+      <Border x:Name="sep3u" Height="1" Background="@Line@" Margin="60,0,0,0"/>
+      <Button x:Name="b3u" Style="{StaticResource Row}" MinHeight="50"
+          AutomationProperties.Name="[[Открыть 3uTools||3uTools’ni ochish]]">
+        <Button.Tag><CornerRadius>0,0,12,12</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Grid Width="30" Height="30" VerticalAlignment="Center">
+            <ContentControl x:Name="i3uF" Focusable="False">
+              <Viewbox Width="30" Height="30"><!--#belgi_3utools#--></Viewbox>
+            </ContentControl>
+            <Image x:Name="i3u" RenderOptions.BitmapScalingMode="HighQuality"/>
+          </Grid>
+          <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="[[Открыть 3uTools||3uTools’ni ochish]]" FontSize="15.5"
+                  TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </ContentControl>
+          <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+            <!--#strelka#-->
+          </ContentControl>
+        </Grid>
+      </Button>
+    </StackPanel>
+  </Border>
+</StackPanel>

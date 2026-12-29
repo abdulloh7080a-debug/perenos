@@ -1,0 +1,217 @@
+<!-- Страница копирования: ожидание телефона, прогресс, список файлов -->
+<Grid x:Name="pgRun" Visibility="Collapsed">
+  <StackPanel x:Name="paWait" VerticalAlignment="Center" MaxWidth="640">
+    <TextBlock x:Name="wT" Style="{StaticResource H1}"/>
+    <TextBlock x:Name="wS" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0" MinHeight="21"/>
+    <StackPanel x:Name="wSteps" Margin="0,24,0,0">
+      <Border Background="@Card@" CornerRadius="12">
+        <StackPanel>
+          <Border MinHeight="52" Padding="16,9">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Grid x:Name="stA" Width="30" Height="30" VerticalAlignment="Center" RenderTransformOrigin=".5,.5">
+                <Viewbox Width="30" Height="30"><!--#belgi_kabel#--></Viewbox>
+              </Grid>
+              <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="[[Вставьте USB-кабель||USB kabelni ulang]]" FontSize="15.5"
+                      TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </ContentControl>
+              <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </Grid>
+          </Border>
+          <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+          <Border MinHeight="52" Padding="16,9">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Grid x:Name="stB" Width="30" Height="30" VerticalAlignment="Center" RenderTransformOrigin=".5,.5">
+                <Viewbox Width="30" Height="30"><!--#belgi_qulf#--></Viewbox>
+              </Grid>
+              <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="[[Разблокируйте экран телефона||Telefon ekranining qulfini oching]]"
+                      FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </ContentControl>
+              <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </Grid>
+          </Border>
+          <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+          <Border MinHeight="52" Padding="16,9">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Grid x:Name="stC" Width="30" Height="30" VerticalAlignment="Center" RenderTransformOrigin=".5,.5">
+                <Viewbox Width="30" Height="30"><!--#belgi_tayyor#--></Viewbox>
+              </Grid>
+              <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock
+                      Text="[[Нажмите «Разрешить» или «Передача файлов»||«Ruxsat berish» yoki «Fayl uzatish» ni bosing]]"
+                      FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </ContentControl>
+              <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    <ProgressBar x:Name="wBar" Height="6" IsIndeterminate="True" Margin="0,24,0,0" Visibility="Collapsed"/>
+    <Button x:Name="bCancel" Style="{StaticResource Soft}" HorizontalAlignment="Left" Margin="0,24,0,0"
+        Content="[[Отмена||Bekor qilish]]"/>
+  </StackPanel>
+  <Grid x:Name="paCopy" Visibility="Collapsed" MaxWidth="700">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <StackPanel Margin="0,14,0,20">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,10">
+          <Button x:Name="bPause" Style="{StaticResource Soft}" MinWidth="116"/>
+          <Button x:Name="bStop" Style="{StaticResource SoftRed}" Margin="10,0,0,0"
+              Content="[[Остановить||To‘xtatish]]"/>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock x:Name="pTitle" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="pPct" Text="0%" FontFamily="{StaticResource Disp}" FontSize="58" FontWeight="Bold"
+              LineHeight="66" Margin="-2,0,0,0"/>
+        </StackPanel>
+      </DockPanel>
+      <ProgressBar x:Name="prog" Maximum="1000" Height="8" Margin="0,8,0,10"/>
+      <DockPanel>
+        <TextBlock x:Name="pLeft" DockPanel.Dock="Right" FontSize="14"/>
+        <TextBlock x:Name="pCount" Style="{StaticResource Mu}" FontSize="14" Margin="0,0,16,0"/>
+        <TextBlock x:Name="pSpeed" Style="{StaticResource Mu}" FontSize="14" TextWrapping="NoWrap"
+            TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </StackPanel>
+    <Border Grid.Row="1" Background="@Card@" CornerRadius="12" Padding="0,6" Margin="0,0,0,28">
+      <ListBox x:Name="lv" Foreground="@Text@" Background="Transparent" BorderThickness="0"
+          ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel"
+          Focusable="False">
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Border Background="Transparent" Padding="16,0,16,0"><ContentPresenter/></Border>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid x:Name="row" Height="50">
+              <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="96"/>
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="1" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Height="1" Background="@Line@"
+                  Margin="0,0,-16,0"/>
+              <Grid x:Name="ico" Width="20" Height="20" HorizontalAlignment="Left" RenderTransformOrigin=".5,.5">
+                <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+                <Ellipse x:Name="d" Fill="@Btn@"/>
+                <Viewbox Width="12" Height="12">
+                  <Canvas Width="24" Height="24">
+                    <Path x:Name="i" Data="M12,5 V19 M6.5,13.5 L12,19 L17.5,13.5" Stroke="White"
+                        StrokeThickness="3.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                        StrokeLineJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+              </Grid>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Rel}" Foreground="@Muted@" FontSize="12" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <TextBlock Grid.Column="2" Text="{Binding Size}" Foreground="@Muted@" FontSize="13"
+                  VerticalAlignment="Center" Margin="12,0,0,0"/>
+              <TextBlock x:Name="s" Grid.Column="3" Text="{Binding Status}" Foreground="@Muted@" FontSize="13"
+                  VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </Grid>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding Fresh}" Value="in">
+                <DataTrigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="row" Storyboard.TargetProperty="Opacity" From="0"
+                          To="1" Duration="0:0:0.22">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="row"
+                          Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="14"
+                          To="0" Duration="0:0:0.28">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </DataTrigger.EnterActions>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding Fresh}" Value="pop">
+                <DataTrigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="ico"
+                          Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From=".45"
+                          To="1" Duration="0:0:0.32">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase EasingMode="EaseOut" Amplitude=".9"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="ico"
+                          Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From=".45"
+                          To="1" Duration="0:0:0.32">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase EasingMode="EaseOut" Amplitude=".9"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </DataTrigger.EnterActions>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="ok">
+                <Setter TargetName="i" Property="Data" Value="M4.8,12.8 L9.8,17.6 L19.4,6.8"/>
+                <Setter TargetName="d" Property="Fill" Value="#34C759"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="skip">
+                <Setter TargetName="i" Property="Data" Value="M4.8,12.8 L9.8,17.6 L19.4,6.8"/>
+                <Setter TargetName="d" Property="Fill" Value="#8E8E93"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="err">
+                <Setter TargetName="i" Property="Data" Value="M6.4,6.4 L17.6,17.6 M17.6,6.4 L6.4,17.6"/>
+                <Setter TargetName="d" Property="Fill" Value="#FF3B30"/>
+                <Setter TargetName="s" Property="Foreground" Value="@Red@"/>
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+  </Grid>
+</Grid>

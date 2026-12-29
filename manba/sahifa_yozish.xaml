@@ -1,0 +1,74 @@
+<!-- Страница «Записать на телефон» -->
+<StackPanel x:Name="pgSend" VerticalAlignment="Center" MaxWidth="640" Visibility="Collapsed"
+    Background="Transparent" AllowDrop="True">
+  <TextBlock x:Name="srcT" Style="{StaticResource H1}"
+      Text="[[Что записать на телефон?||Telefonga nimani yozamiz?]]"/>
+  <TextBlock x:Name="srcS" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0"
+      Text="[[Можно просто перетащить папку или файлы в это окно.||Papka yoki fayllarni shu oynaga tortib tashlasa ham bo‘ladi.]]"/>
+  <Border x:Name="drop" CornerRadius="14" BorderThickness="2" BorderBrush="Transparent" Margin="-2,24,-2,0">
+    <Border Background="@Card@" CornerRadius="12">
+      <StackPanel>
+        <Button x:Name="bDir" Style="{StaticResource Row}" MinHeight="54"
+            AutomationProperties.Name="[[Выбрать папку||Papka tanlash]]">
+          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_papka#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Выбрать папку||Papka tanlash]]" FontSize="15.5" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+              <!--#strelka#-->
+            </ContentControl>
+          </Grid>
+        </Button>
+        <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
+        <Button x:Name="bFiles" Style="{StaticResource Row}" MinHeight="54"
+            AutomationProperties.Name="[[Выбрать отдельные файлы||Alohida fayllarni tanlash]]">
+          <Button.Tag><CornerRadius>0,0,12,12</CornerRadius></Button.Tag>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><!--#belgi_rasm#--></Viewbox>
+            <ContentControl Focusable="False" Grid.Column="2" VerticalAlignment="Center">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="[[Выбрать отдельные файлы||Alohida fayllarni tanlash]]" FontSize="15.5"
+                    TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </ContentControl>
+            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+              <!--#strelka#-->
+            </ContentControl>
+          </Grid>
+        </Button>
+      </StackPanel>
+    </Border>
+  </Border>
+  <Border Background="@Card@" CornerRadius="12" Margin="0,22,0,0" Padding="16,8" MinHeight="54">
+    <DockPanel>
+      <TextBox x:Name="tAlbum" DockPanel.Dock="Right" Width="250" MaxLength="40" VerticalAlignment="Center"
+          AutomationProperties.Name="[[Название альбома||Albom nomi]]"/>
+      <TextBlock VerticalAlignment="Center" FontSize="15.5" Text="[[Название альбома||Albom nomi]]"/>
+    </DockPanel>
+  </Border>
+  <TextBlock Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17"
+      Text="[[Под этим названием фото появятся в Галерее телефона, старые выше, новые ниже.||Rasmlar telefon Galereyasida shu nom bilan chiqadi: eskilari tepada, yangilari pastda.]]"
+      Margin="16,7,16,0"/>
+  <Button x:Name="bSend" Style="{StaticResource Primary}" Margin="0,24,0,0" IsEnabled="False"
+      Content="[[Записать на телефон||Telefonga yozish]]"/>
+</StackPanel>

@@ -1,0 +1,46 @@
+<!-- Страница результата -->
+<StackPanel x:Name="pgDone" VerticalAlignment="Center" MaxWidth="640" Visibility="Collapsed">
+  <TextBlock x:Name="dT" Style="{StaticResource H1}"/>
+  <TextBlock x:Name="dS" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,24"/>
+  <Border Background="@Card@" CornerRadius="12">
+    <StackPanel>
+      <Border MinHeight="48" Padding="16,9">
+        <DockPanel>
+          <TextBlock x:Name="n1" DockPanel.Dock="Right" FontSize="15.5" Foreground="@Muted@"
+              VerticalAlignment="Center"/>
+          <TextBlock x:Name="l1" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <Border Height="1" Background="@Line@" Margin="16,0,0,0"/>
+      <Border MinHeight="48" Padding="16,9">
+        <DockPanel>
+          <TextBlock x:Name="n2" DockPanel.Dock="Right" FontSize="15.5" Foreground="@Muted@"
+              VerticalAlignment="Center"/>
+          <TextBlock x:Name="l2" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <Border Height="1" Background="@Line@" Margin="16,0,0,0"/>
+      <Border MinHeight="48" Padding="16,9">
+        <DockPanel>
+          <TextBlock x:Name="n3" DockPanel.Dock="Right" FontSize="15.5" Foreground="@Muted@"
+              VerticalAlignment="Center"/>
+          <TextBlock x:Name="l3" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </Border>
+  <Border x:Name="dErrBox" Background="@Card@" CornerRadius="12" Padding="16,12" Margin="0,16,0,0"
+      Visibility="Collapsed">
+    <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto">
+      <TextBlock x:Name="dErr" Foreground="@Red@" FontSize="13" TextWrapping="Wrap"/>
+    </ScrollViewer>
+  </Border>
+  <TextBlock x:Name="dTip" Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17" Margin="16,8,16,0"/>
+  <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+    <Button x:Name="dOpen" Style="{StaticResource Primary}" Padding="26,0"
+        Content="[[Открыть папку||Papkani ochish]]" Margin="0,0,10,0"/>
+    <Button x:Name="d3u" Style="{StaticResource Soft}" Height="48" Content="[[Открыть 3uTools||3uTools’ni ochish]]"
+        Margin="0,0,10,0"/>
+    <Button x:Name="dHome" Style="{StaticResource Soft}" Height="48" Content="[[Готово||Tayyor]]"/>
+  </StackPanel>
+</StackPanel>
