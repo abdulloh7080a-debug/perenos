@@ -1,5 +1,5 @@
 # Xotira - Android telefon <-> kompyuter: rasm va videolar
-$script:Version = '5.2'
+$script:Version = '5.3'
 # SAQLASH : istalgan Android -> <Disk>\<Telefon nomi>\  (bitta papka, nomi sanadan boshlanadi: eskilari tepada)
 # YOZISH  : kompyuterdagi papka/fayllar -> telefon galereyasi (DCIM\<albom>), eskisidan yangisiga, sanasi bilan
 # Telefon USB orqali "Fayl uzatish" (MTP) rejimida ulanadi. Aloqa uzilsa - kutadi va o'zi davom ettiradi.

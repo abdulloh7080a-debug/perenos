@@ -4,7 +4,7 @@
   <Setter Property="Control.Template">
     <Setter.Value>
       <ControlTemplate>
-        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="12" Margin="-2"/>
+        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="16" Margin="-3"/>
       </ControlTemplate>
     </Setter.Value>
   </Setter>
@@ -13,17 +13,17 @@
   <Setter Property="Control.Template">
     <Setter.Value>
       <ControlTemplate>
-        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="10" Margin="2"/>
+        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="14" Margin="2"/>
       </ControlTemplate>
     </Setter.Value>
   </Setter>
 </Style>
 <Style x:Key="H1" TargetType="TextBlock">
   <Setter Property="FontFamily" Value="{StaticResource Disp}"/>
-  <Setter Property="FontSize" Value="31"/>
+  <Setter Property="FontSize" Value="34"/>
   <Setter Property="FontWeight" Value="Bold"/>
   <Setter Property="TextWrapping" Value="Wrap"/>
-  <Setter Property="LineHeight" Value="37"/>
+  <Setter Property="LineHeight" Value="40"/>
 </Style>
 <Style x:Key="Mu" TargetType="TextBlock">
   <Setter Property="Foreground" Value="@Muted@"/>
@@ -34,22 +34,26 @@
   <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
   <Setter Property="FontWeight" Value="SemiBold"/>
   <Setter Property="FontSize" Value="15"/>
-  <Setter Property="Padding" Value="20,0"/>
-  <Setter Property="Height" Value="40"/>
+  <Setter Property="Padding" Value="22,0"/>
+  <Setter Property="Height" Value="44"/>
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Button">
-        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="12" RenderTransformOrigin=".5,.5">
+        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="14" RenderTransformOrigin=".5,.5">
           <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
-          <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
-              VerticalAlignment="Center"/>
+          <Grid>
+            <Border x:Name="hv" Background="White" Opacity="0" CornerRadius="14"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+          </Grid>
         </Border>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
-            <Setter TargetName="b" Property="Opacity" Value=".88"/>
+            <Setter TargetName="hv" Property="Opacity" Value=".16"/>
           </Trigger>
           <Trigger Property="IsPressed" Value="True">
-            <Setter TargetName="b" Property="Opacity" Value=".7"/>
+            <Setter TargetName="hv" Property="Background" Value="Black"/>
+            <Setter TargetName="hv" Property="Opacity" Value=".14"/>
             <Trigger.EnterActions>
               <BeginStoryboard>
                 <Storyboard>
@@ -86,7 +90,7 @@
 <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Base}">
   <Setter Property="Background" Value="@Btn@"/>
   <Setter Property="Foreground" Value="White"/>
-  <Setter Property="Height" Value="48"/>
+  <Setter Property="Height" Value="52"/>
   <Setter Property="FontSize" Value="16"/>
 </Style>
 <Style x:Key="Soft" TargetType="Button" BasedOn="{StaticResource Base}">
@@ -106,7 +110,7 @@
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Button">
-        <Border x:Name="b" Background="Transparent" CornerRadius="9" Padding="8,0,12,0">
+        <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="8,0,12,0">
           <ContentPresenter VerticalAlignment="Center"/>
         </Border>
         <ControlTemplate.Triggers>
@@ -127,7 +131,7 @@
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Button">
-        <Border x:Name="b" Background="Transparent" CornerRadius="9">
+        <Border x:Name="b" Background="Transparent" CornerRadius="12">
           <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
         <ControlTemplate.Triggers>
@@ -268,7 +272,7 @@
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="CheckBox">
-        <Grid Width="46" Height="28" Background="Transparent">
+        <Grid Width="50" Height="30" Background="Transparent">
           <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="CheckStates">
               <VisualStateGroup.Transitions>
@@ -283,13 +287,13 @@
                 <Storyboard>
                   <DoubleAnimation Storyboard.TargetName="on" Storyboard.TargetProperty="Opacity" To="1"
                       Duration="0"/>
-                  <DoubleAnimation Storyboard.TargetName="kc" Storyboard.TargetProperty="X" To="18" Duration="0"/>
+                  <DoubleAnimation Storyboard.TargetName="kc" Storyboard.TargetProperty="X" To="22" Duration="0"/>
                 </Storyboard>
               </VisualState>
             </VisualStateGroup>
           </VisualStateManager.VisualStateGroups>
-          <Border Background="@Off@" CornerRadius="14"/>
-          <Border x:Name="on" Background="@SwOn@" CornerRadius="14" Opacity="0"/>
+          <Border Background="@Off@" CornerRadius="15"/>
+          <Border x:Name="on" Background="@SwOn@" CornerRadius="15" Opacity="0"/>
           <Rectangle x:Name="k" Width="24" Height="24" RadiusX="12" RadiusY="12" Fill="White"
               HorizontalAlignment="Left" Margin="2,0,0,0">
             <Rectangle.RenderTransform>
@@ -389,7 +393,7 @@
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Button">
-        <Border x:Name="b" CornerRadius="7" Padding="12,0" Background="{TemplateBinding Background}">
+        <Border x:Name="b" CornerRadius="10" Padding="12,0" Background="{TemplateBinding Background}">
           <ContentPresenter x:Name="c" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
         <ControlTemplate.Triggers>
@@ -411,8 +415,8 @@
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="TextBox">
-        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1.5"
-            CornerRadius="9" Padding="9,6">
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="@Line@" BorderThickness="1.5"
+            CornerRadius="12" Padding="12,8">
           <ScrollViewer x:Name="PART_ContentHost"/>
         </Border>
         <ControlTemplate.Triggers>
@@ -429,8 +433,8 @@
     <Setter.Value>
       <ControlTemplate TargetType="ProgressBar">
         <Grid x:Name="g" ClipToBounds="True">
-          <Border x:Name="PART_Track" Background="@Fill@" CornerRadius="5"/>
-          <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="5"
+          <Border x:Name="PART_Track" Background="@Fill@" CornerRadius="8"/>
+          <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="8"
               ClipToBounds="True">
             <Rectangle x:Name="sh" Width="130" HorizontalAlignment="Left" Opacity="0">
               <Rectangle.Fill>
@@ -443,7 +447,7 @@
               <Rectangle.RenderTransform><TranslateTransform X="-130"/></Rectangle.RenderTransform>
             </Rectangle>
           </Border>
-          <Border x:Name="w" Width="150" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="5"
+          <Border x:Name="w" Width="150" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="8"
               Visibility="Collapsed">
             <Border.RenderTransform><TranslateTransform X="-150"/></Border.RenderTransform>
           </Border>
@@ -489,12 +493,21 @@
     </Setter.Value>
   </Setter>
 </Style>
+<Style x:Key="Surf" TargetType="Border">
+  <Setter Property="Background" Value="@Card@"/>
+  <Setter Property="CornerRadius" Value="18"/>
+  <Setter Property="Effect">
+    <Setter.Value>
+      <DropShadowEffect BlurRadius="22" ShadowDepth="3" Direction="270" Opacity=".14" Color="@Shadow@"/>
+    </Setter.Value>
+  </Setter>
+</Style>
 <Style x:Key="Thumb" TargetType="Thumb">
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Thumb">
         <Border Background="Transparent">
-          <Border x:Name="b" Width="5" HorizontalAlignment="Center" Background="#8E8E93" Opacity=".55"
+          <Border x:Name="b" Width="5" HorizontalAlignment="Center" Background="@Skip@" Opacity=".55"
               CornerRadius="2.5" Margin="0,3"/>
         </Border>
         <ControlTemplate.Triggers>
@@ -559,7 +572,7 @@
               IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
             <ToggleButton.Template>
               <ControlTemplate TargetType="ToggleButton">
-                <Border Background="@Card@" CornerRadius="10" MinHeight="40">
+                <Border Background="@Card@" CornerRadius="14" MinHeight="44" BorderBrush="@Line@" BorderThickness="1">
                   <Viewbox Width="13" Height="13" HorizontalAlignment="Right" Margin="0,0,14,0">
                     <Canvas Width="24" Height="24">
                       <Path Data="M5.8,9.2 L12,15.4 L18.2,9.2" Stroke="@Muted@" StrokeThickness="2.6"
@@ -574,7 +587,7 @@
               VerticalAlignment="Center"/>
           <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom"
               IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False" PopupAnimation="Fade">
-            <Border Background="@Card@" BorderBrush="@Line@" BorderThickness="1" CornerRadius="12" Margin="0,6,0,0"
+            <Border Background="@Card@" BorderBrush="@Line@" BorderThickness="1" CornerRadius="14" Margin="0,6,0,0"
                 MinWidth="{TemplateBinding ActualWidth}" Padding="0,3">
               <StackPanel IsItemsHost="True"/>
             </Border>

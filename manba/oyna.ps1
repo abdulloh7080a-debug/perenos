@@ -181,7 +181,8 @@ function Start-Progress([string]$title, $items) {
     $script:pAll = [double]0; foreach ($x in $items) { $script:pAll += [double]$x.Size }
     $script:pDone = [double]0; $script:pCopied = [double]0; $script:pTick = [Environment]::TickCount
     $script:pWatch.Reset(); $script:pWatch.Start()
-    $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
+    $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $pFile.Text = ''; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
+    try { $dash = New-Object Windows.Media.DoubleCollection; $dash.Add(0.01); $dash.Add(25.76); $progRing.StrokeDashArray = $dash } catch {}
     $script:rows.Clear(); $script:pRow = $null; $prev.Source = $null; $prevOld.Source = $null
     Pump
 }
@@ -195,7 +196,16 @@ function Show-Speed([double]$part) {
         $pLeft.Text = if ($left -lt 60) { L 'Осталось меньше минуты' 'Bir daqiqadan kam qoldi' } else { $m = [math]::Ceiling($left / 60); L "Осталось около $m мин" "Taxminan $m daqiqa qoldi" }
     }
     $pSpeed.Text = $t
-    if ($script:pAll -gt 0) { $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r)) }
+    if ($script:pAll -gt 0) {
+        $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r))
+        try {
+            $circ = 25.76
+            $on = [math]::Max(0.01, $circ * $r)
+            $dash = New-Object Windows.Media.DoubleCollection
+            $dash.Add([double]$on); $dash.Add([double]($circ - $on + 0.01))
+            $progRing.StrokeDashArray = $dash
+        } catch {}
+    }
 }
 
 function Show-Current([int]$i, [int]$n, $it) {
@@ -203,6 +213,7 @@ function Show-Current([int]$i, [int]$n, $it) {
     if ($paCopy.Visibility -ne 'Visible') { Vis $paWait $false; $wBar.IsIndeterminate = $false; Vis $paCopy $true; Set-Steps $false; $prog.Tag = 'live'; [XMove]::Go($paCopy, $pOp, 0, 1, 260, 0, 'out'); [XMove]::Rise($paCopy, 22, .45, 1, 0) }
     Set-Phone 'Photo' $(if ($script:job -eq 'save') { 'down' } else { 'up' })
     $pCount.Text = (L "Файл $i из $n" "Fayl $i / $n")
+    $pFile.Text = [string]$it.Name
     Show-Speed 0
     if ($script:rows.Count -ge 300) { $script:rows.RemoveAt(0) }
     if ($script:pRow) { $script:pRow.Fresh = '' }
@@ -250,6 +261,10 @@ function Show-Done([string]$title, [string]$sub, $nums, $failed, [string]$tip, [
     $c = if ($good) { $script:C['Ok'] } elseif ($failed.Count) { $script:C['Warn'] } else { $script:C['Skip'] }
     $dDot.Fill = [Windows.Media.BrushConverter]::new().ConvertFromString($c)
     $dPath.Data = [Windows.Media.Geometry]::Parse($(if ($good) { 'M4.8,12.8 L9.8,17.6 L19.4,6.8' } elseif ($failed.Count) { 'M12,4.5 V13.5 M12,19 V19.1' } else { 'M8.6,5.5 V18.5 M15.4,5.5 V18.5' }))
+    try {
+        $dIco.Background = [Windows.Media.BrushConverter]::new().ConvertFromString($c)
+        $dIcoT.Text = $(if ($good) { [char]0x2713 } elseif ($failed.Count) { '!' } else { [char]0x2016 })
+    } catch {}
     Vis $dErrBox ($failed.Count -gt 0)
     $dErr.Text = (($failed | Select-Object -First 200 | ForEach-Object {
         $why = [string]$_.Why
@@ -497,7 +512,8 @@ function Build-Window {
     $tL.Add_Click({ Set-Look 'Theme' 'light' $thTheme 0 }); $tD.Add_Click({ Set-Look 'Theme' 'dark' $thTheme 1 }); $tA.Add_Click({ Set-Look 'Theme' 'auto' $thTheme 2 })
     $map = @{ kPhoto = 'Photo'; kVideo = 'Video'; kExtra = 'Extra'; kDate = 'AddDate'; kAsk = 'Ask'; kOpen = 'OpenAfter'; kSound = 'Sound' }
     foreach ($k in $map.Keys) { $o = Get-Variable $k -ValueOnly; $o.Uid = $map[$k]; $o.IsChecked = [bool]$script:S[$map[$k]]; $o.Add_Click({ param($s, $e) $script:S[$s.Uid] = [bool]$s.IsChecked; Save-Settings }) }
-    $bDst.Add_Click({ $p = Pick-Folder (L 'Куда сохранять фото' 'Rasmlar qayerga saqlansin') $script:S.Folder; if ($p) { $script:S.Folder = $p; Save-Settings; Update-DeviceCard } })
+    $pickDst = { $p = Pick-Folder (L 'Куда сохранять фото' 'Rasmlar qayerga saqlansin') $script:S.Folder; if ($p) { $script:S.Folder = $p; Save-Settings; Update-DeviceCard } }
+    $bDst.Add_Click($pickDst); $bFolder.Add_Click($pickDst)
     $bLog.Add_Click({ $f = Join-Path $script:stateDir 'jurnal.txt'; if (Test-Path -LiteralPath $f) { Start-Process notepad.exe ('"' + $f + '"') } else { Request-Msg (L 'Ошибок пока не было.' "Hozircha xato bo‘lmagan.") } })
 
     # sahifalar

@@ -2,7 +2,7 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="Xotira" Width="1080"
-    Height="730" MinWidth="940" MinHeight="640" WindowStartupLocation="CenterScreen" Background="@Bg@"
+    Height="730" MinWidth="900" MinHeight="460" WindowStartupLocation="CenterScreen" Background="@Bg@"
     Foreground="@Text@" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True"
     SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal">
   <shell:WindowChrome.WindowChrome>
@@ -87,7 +87,7 @@
     <Grid x:Name="ovl" Focusable="True" FocusVisualStyle="{x:Null}" KeyboardNavigation.TabNavigation="Cycle"
         Grid.RowSpan="2" Background="@Scrim@" Visibility="Collapsed"
         shell:WindowChrome.IsHitTestVisibleInChrome="True">
-      <Border x:Name="ovlCard" Background="@Card@" CornerRadius="16" Width="340" VerticalAlignment="Center"
+      <Border x:Name="ovlCard" Background="@Card@" CornerRadius="20" Width="360" VerticalAlignment="Center"
           HorizontalAlignment="Center" RenderTransformOrigin=".5,.5">
         <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
         <StackPanel>
