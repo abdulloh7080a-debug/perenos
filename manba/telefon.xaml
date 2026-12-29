@@ -30,7 +30,7 @@
         StrokeThickness="5" Opacity="0" RenderTransformOrigin=".5,.5"/>
     <Canvas x:Name="phBody">
       <Canvas.RenderTransform><RotateTransform CenterX="150" CenterY="440"/></Canvas.RenderTransform>
-      <Rectangle Canvas.Left="46" Canvas.Top="18" Width="208" Height="444" RadiusX="34" RadiusY="34" Fill="#1C3330">
+      <Rectangle Canvas.Left="46" Canvas.Top="18" Width="208" Height="444" RadiusX="34" RadiusY="34" Fill="#3A3A3C">
         <Rectangle.Effect>
           <DropShadowEffect BlurRadius="38" ShadowDepth="12" Direction="270" Opacity="@Shade@"/>
         </Rectangle.Effect>
@@ -40,10 +40,10 @@
       <Rectangle Canvas.Left="40" Canvas.Top="10" Width="220" Height="456" RadiusX="36" RadiusY="36">
         <Rectangle.Fill>
           <LinearGradientBrush EndPoint="1,1">
-            <GradientStop Color="#D5E4E1"/>
-            <GradientStop Color="#7FA39C" Offset=".3"/>
-            <GradientStop Color="#C5D9D4" Offset=".6"/>
-            <GradientStop Color="#5E7C76" Offset="1"/>
+            <GradientStop Color="#C9CCD3"/>
+            <GradientStop Color="#8D919A" Offset=".3"/>
+            <GradientStop Color="#C3C6CD" Offset=".6"/>
+            <GradientStop Color="#777B84" Offset="1"/>
           </LinearGradientBrush>
         </Rectangle.Fill>
       </Rectangle>

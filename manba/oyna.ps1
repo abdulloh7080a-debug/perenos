@@ -182,7 +182,6 @@ function Start-Progress([string]$title, $items) {
     $script:pDone = [double]0; $script:pCopied = [double]0; $script:pTick = [Environment]::TickCount
     $script:pWatch.Reset(); $script:pWatch.Start()
     $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $pFile.Text = ''; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
-    try { $dash = New-Object Windows.Media.DoubleCollection; $dash.Add(0.01); $dash.Add(25.76); $progRing.StrokeDashArray = $dash } catch {}
     $script:rows.Clear(); $script:pRow = $null; $prev.Source = $null; $prevOld.Source = $null
     Pump
 }
@@ -198,13 +197,6 @@ function Show-Speed([double]$part) {
     $pSpeed.Text = $t
     if ($script:pAll -gt 0) {
         $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r))
-        try {
-            $circ = 25.76
-            $on = [math]::Max(0.01, $circ * $r)
-            $dash = New-Object Windows.Media.DoubleCollection
-            $dash.Add([double]$on); $dash.Add([double]($circ - $on + 0.01))
-            $progRing.StrokeDashArray = $dash
-        } catch {}
     }
 }
 

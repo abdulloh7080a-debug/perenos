@@ -1956,58 +1956,58 @@ function Is-Dark {
 }
 # Цвета. Имена в обеих темах должны совпадать; в XAML цвет пишется как @Имя@
 $Light = @{   # светлая тема
-    Bg     = '#F3F6F5'     # фон окна
-    Card   = '#FFFFFF'     # карточки и окошки
-    Line   = '#D5E0DD'     # линии между строками
-    Text   = '#10211F'     # основной текст
-    Muted  = '#3E524E'     # второстепенный текст, контраст выше 4,5:1
-    Accent = '#0C5E5A'     # ссылки, цветной текст кнопок, рамка фокуса
-    Btn    = '#0C6B66'     # основная кнопка, полоса прогресса
-    BtnHover = '#0A5854'   # основная кнопка при наведении
-    Press  = '#D7E6E3'     # подсветка строки при наведении и нажатии
-    Off    = '#C9D5D2'     # выключенный переключатель
-    SwOn   = '#0C6B66'     # включённый переключатель
-    Ok     = '#1B7A45'     # успешное копирование
-    Skip   = '#5C6B68'     # уже было / пропуск
-    Bad    = '#C4332A'     # ошибка копирования
-    Warn   = '#A15C00'     # сохранено не всё
-    Seg    = '#E3EEEB'     # фон выбора «Светлое / Тёмное»
-    SegSel = '#FFFFFF'     # выбранная часть
+    Bg     = '#F3F0EA'     # фон окна
+    Card   = '#FFFCF8'     # карточки и окошки
+    Line   = '#E3DCD0'     # линии между строками
+    Text   = '#1A1814'     # основной текст
+    Muted  = '#4A453E'     # второстепенный текст, контраст выше 4,5:1
+    Accent = '#1B3A6B'     # ссылки, цветной текст кнопок, рамка фокуса
+    Btn    = '#1B3A6B'     # основная кнопка, полоса прогресса
+    BtnHover = '#152E56'   # основная кнопка при наведении
+    Press  = '#E7E0D4'     # подсветка строки при наведении и нажатии
+    Off    = '#D5CFC4'     # выключенный переключатель
+    SwOn   = '#1B3A6B'     # включённый переключатель
+    Ok     = '#1B6B3A'     # успешное копирование
+    Skip   = '#5C564E'     # уже было / пропуск
+    Bad    = '#B42318'     # ошибка копирования
+    Warn   = '#8A4B08'     # сохранено не всё
+    Seg    = '#E7E0D4'     # фон выбора «Светлое / Тёмное»
+    SegSel = '#FFFCF8'     # выбранная часть
     Red    = '#B42318'     # опасное действие
-    Fill   = '#E4EEEb'     # серая кнопка, фон полосы прогресса
-    Field  = '#F7FBFA'     # поле ввода
-    Chev   = '#7E918C'     # стрелка в строке
-    Cable  = '#B7C4C0'     # кабель
-    Plug   = '#2C3A38'     # штекер
-    Shade  = '.18'         # сила тени телефона
-    Shadow = '#1A3330'     # цвет тени карточки
-    Scrim  = '#66101816'   # затемнение под вопросом
+    Fill   = '#E7E0D4'     # серая кнопка, фон полосы прогресса
+    Field  = '#F7F4EE'     # поле ввода
+    Chev   = '#6F685E'     # стрелка в строке
+    Cable  = '#C4BDB2'     # кабель
+    Plug   = '#3A3632'     # штекер
+    Shade  = '.22'         # сила тени телефона
+    Shadow = '#2A241C'     # цвет тени, если она понадобится
+    Scrim  = '#66181410'   # затемнение под вопросом
 }
 $Dark = @{    # тёмная тема
-    Bg     = '#101614'
-    Card   = '#1A2321'
-    Line   = '#2C3A37'
-    Text   = '#F4F7F6'
-    Muted  = '#C5D2CE'
-    Accent = '#7EE0D6'
-    Btn    = '#147A74'
-    BtnHover = '#1B8F88'
-    Press  = '#243330'
-    Off    = '#3A4A47'
-    SwOn   = '#1B8F88'
-    Ok     = '#3DDC84'
-    Skip   = '#A8B6B2'
-    Bad    = '#FF6B62'
+    Bg     = '#161412'
+    Card   = '#221F1C'
+    Line   = '#3A342E'
+    Text   = '#F6F1EA'
+    Muted  = '#C9C1B6'
+    Accent = '#E2C39A'
+    Btn    = '#3E6494'
+    BtnHover = '#4A73A8'
+    Press  = '#322E2A'
+    Off    = '#4A453F'
+    SwOn   = '#3E6494'
+    Ok     = '#7DDBA3'
+    Skip   = '#C9C1B6'
+    Bad    = '#FF8A80'
     Warn   = '#F0B14A'
-    Seg    = '#15201E'
-    SegSel = '#2A3A37'
+    Seg    = '#1C1916'
+    SegSel = '#3A342E'
     Red    = '#FF8A80'
-    Fill   = '#243330'
-    Field  = '#121A18'
-    Chev   = '#8AA09B'
-    Cable  = '#6E827D'
-    Plug   = '#8AA09B'
-    Shade  = '.45'
+    Fill   = '#322E2A'
+    Field  = '#1C1916'
+    Chev   = '#A3988C'
+    Cable  = '#6E675F'
+    Plug   = '#8A837A'
+    Shade  = '.5'
     Shadow = '#000000'
     Scrim  = '#99000000'
 }
@@ -2180,7 +2180,6 @@ function Start-Progress([string]$title, $items) {
     $script:pDone = [double]0; $script:pCopied = [double]0; $script:pTick = [Environment]::TickCount
     $script:pWatch.Reset(); $script:pWatch.Start()
     $pTitle.Text = $title; $pCount.Text = ''; $pSpeed.Text = ''; $pLeft.Text = ''; $pPct.Text = '0%'; $pFile.Text = ''; $prog.BeginAnimation([Windows.Controls.Primitives.RangeBase]::ValueProperty, $null); $prog.Value = 0
-    try { $dash = New-Object Windows.Media.DoubleCollection; $dash.Add(0.01); $dash.Add(25.76); $progRing.StrokeDashArray = $dash } catch {}
     $script:rows.Clear(); $script:pRow = $null; $prev.Source = $null; $prevOld.Source = $null
     Pump
 }
@@ -2196,13 +2195,6 @@ function Show-Speed([double]$part) {
     $pSpeed.Text = $t
     if ($script:pAll -gt 0) {
         $r = [math]::Min([double]1, $done / $script:pAll); [XMove]::Bar($prog, 1000 * $r, 240, 'lin'); $pPct.Text = ('{0}%' -f [math]::Floor(100 * $r))
-        try {
-            $circ = 25.76
-            $on = [math]::Max(0.01, $circ * $r)
-            $dash = New-Object Windows.Media.DoubleCollection
-            $dash.Add([double]$on); $dash.Add([double]($circ - $on + 0.01))
-            $progRing.StrokeDashArray = $dash
-        } catch {}
     }
 }
 
@@ -2487,7 +2479,7 @@ $Xaml = @'
   <Setter Property="Control.Template">
     <Setter.Value>
       <ControlTemplate>
-        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="16" Margin="-3"/>
+        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="14" Margin="-3"/>
       </ControlTemplate>
     </Setter.Value>
   </Setter>
@@ -2496,17 +2488,17 @@ $Xaml = @'
   <Setter Property="Control.Template">
     <Setter.Value>
       <ControlTemplate>
-        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="14" Margin="2"/>
+        <Border BorderBrush="@Accent@" BorderThickness="2" CornerRadius="12" Margin="2"/>
       </ControlTemplate>
     </Setter.Value>
   </Setter>
 </Style>
 <Style x:Key="H1" TargetType="TextBlock">
   <Setter Property="FontFamily" Value="{StaticResource Disp}"/>
-  <Setter Property="FontSize" Value="34"/>
+  <Setter Property="FontSize" Value="30"/>
   <Setter Property="FontWeight" Value="Bold"/>
   <Setter Property="TextWrapping" Value="Wrap"/>
-  <Setter Property="LineHeight" Value="40"/>
+  <Setter Property="LineHeight" Value="36"/>
 </Style>
 <Style x:Key="Mu" TargetType="TextBlock">
   <Setter Property="Foreground" Value="@Muted@"/>
@@ -2517,26 +2509,22 @@ $Xaml = @'
   <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
   <Setter Property="FontWeight" Value="SemiBold"/>
   <Setter Property="FontSize" Value="15"/>
-  <Setter Property="Padding" Value="22,0"/>
+  <Setter Property="Padding" Value="20,0"/>
   <Setter Property="Height" Value="44"/>
   <Setter Property="Template">
     <Setter.Value>
       <ControlTemplate TargetType="Button">
-        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="14" RenderTransformOrigin=".5,.5">
+        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="12" RenderTransformOrigin=".5,.5">
           <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
-          <Grid>
-            <Border x:Name="hv" Background="White" Opacity="0" CornerRadius="14"/>
-            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
-                VerticalAlignment="Center"/>
-          </Grid>
+          <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+              VerticalAlignment="Center"/>
         </Border>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
-            <Setter TargetName="hv" Property="Opacity" Value=".16"/>
+            <Setter TargetName="b" Property="Opacity" Value=".88"/>
           </Trigger>
           <Trigger Property="IsPressed" Value="True">
-            <Setter TargetName="hv" Property="Background" Value="Black"/>
-            <Setter TargetName="hv" Property="Opacity" Value=".14"/>
+            <Setter TargetName="b" Property="Opacity" Value=".72"/>
             <Trigger.EnterActions>
               <BeginStoryboard>
                 <Storyboard>
@@ -2573,7 +2561,7 @@ $Xaml = @'
 <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Base}">
   <Setter Property="Background" Value="@Btn@"/>
   <Setter Property="Foreground" Value="White"/>
-  <Setter Property="Height" Value="52"/>
+  <Setter Property="Height" Value="48"/>
   <Setter Property="FontSize" Value="16"/>
 </Style>
 <Style x:Key="Soft" TargetType="Button" BasedOn="{StaticResource Base}">
@@ -2916,8 +2904,8 @@ $Xaml = @'
     <Setter.Value>
       <ControlTemplate TargetType="ProgressBar">
         <Grid x:Name="g" ClipToBounds="True">
-          <Border x:Name="PART_Track" Background="@Fill@" CornerRadius="8"/>
-          <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="8"
+          <Border x:Name="PART_Track" Background="@Fill@" CornerRadius="6"/>
+          <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="6"
               ClipToBounds="True">
             <Rectangle x:Name="sh" Width="130" HorizontalAlignment="Left" Opacity="0">
               <Rectangle.Fill>
@@ -2930,7 +2918,7 @@ $Xaml = @'
               <Rectangle.RenderTransform><TranslateTransform X="-130"/></Rectangle.RenderTransform>
             </Rectangle>
           </Border>
-          <Border x:Name="w" Width="150" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="8"
+          <Border x:Name="w" Width="150" HorizontalAlignment="Left" Background="@Btn@" CornerRadius="6"
               Visibility="Collapsed">
             <Border.RenderTransform><TranslateTransform X="-150"/></Border.RenderTransform>
           </Border>
@@ -2978,12 +2966,9 @@ $Xaml = @'
 </Style>
 <Style x:Key="Surf" TargetType="Border">
   <Setter Property="Background" Value="@Card@"/>
-  <Setter Property="CornerRadius" Value="18"/>
-  <Setter Property="Effect">
-    <Setter.Value>
-      <DropShadowEffect BlurRadius="22" ShadowDepth="3" Direction="270" Opacity=".14" Color="@Shadow@"/>
-    </Setter.Value>
-  </Setter>
+  <Setter Property="CornerRadius" Value="16"/>
+  <Setter Property="BorderBrush" Value="@Line@"/>
+  <Setter Property="BorderThickness" Value="1"/>
 </Style>
 <Style x:Key="Thumb" TargetType="Thumb">
   <Setter Property="Template">
@@ -3195,7 +3180,7 @@ $Xaml = @'
         StrokeThickness="5" Opacity="0" RenderTransformOrigin=".5,.5"/>
     <Canvas x:Name="phBody">
       <Canvas.RenderTransform><RotateTransform CenterX="150" CenterY="440"/></Canvas.RenderTransform>
-      <Rectangle Canvas.Left="46" Canvas.Top="18" Width="208" Height="444" RadiusX="34" RadiusY="34" Fill="#1C3330">
+      <Rectangle Canvas.Left="46" Canvas.Top="18" Width="208" Height="444" RadiusX="34" RadiusY="34" Fill="#3A3A3C">
         <Rectangle.Effect>
           <DropShadowEffect BlurRadius="38" ShadowDepth="12" Direction="270" Opacity="@Shade@"/>
         </Rectangle.Effect>
@@ -3205,10 +3190,10 @@ $Xaml = @'
       <Rectangle Canvas.Left="40" Canvas.Top="10" Width="220" Height="456" RadiusX="36" RadiusY="36">
         <Rectangle.Fill>
           <LinearGradientBrush EndPoint="1,1">
-            <GradientStop Color="#D5E4E1"/>
-            <GradientStop Color="#7FA39C" Offset=".3"/>
-            <GradientStop Color="#C5D9D4" Offset=".6"/>
-            <GradientStop Color="#5E7C76" Offset="1"/>
+            <GradientStop Color="#C9CCD3"/>
+            <GradientStop Color="#8D919A" Offset=".3"/>
+            <GradientStop Color="#C3C6CD" Offset=".6"/>
+            <GradientStop Color="#777B84" Offset="1"/>
           </LinearGradientBrush>
         </Rectangle.Fill>
       </Rectangle>
@@ -3634,30 +3619,28 @@ $Xaml = @'
         <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
         <Grid Margin="0,0,0,0">
           <!-- Главная страница -->
-<ScrollViewer x:Name="pgHome" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-  <StackPanel VerticalAlignment="Center" MaxWidth="640" Margin="0,18,8,24">
-    <TextBlock x:Name="hTitle" Style="{StaticResource H1}" Text="[[Подключите телефон||Telefonni ulang]]"/>
-    <TextBlock x:Name="hSub" Style="{StaticResource Mu}" FontSize="15.5" LineHeight="22" Margin="0,8,0,0"
-        Text="[[Любой Android: Samsung, Xiaomi, Honor. Вставьте кабель и разблокируйте экран.||Istalgan Android: Samsung, Xiaomi, Honor. Kabelni ulang va ekran qulfini oching.]]"/>
-    <StackPanel x:Name="hStore" Margin="0,16,0,0" Visibility="Collapsed">
-      <ProgressBar x:Name="hBar" Maximum="100" Height="12"/>
-      <TextBlock x:Name="hFree" Style="{StaticResource Mu}" FontSize="13" Margin="0,8,0,0"/>
-    </StackPanel>
-    <ComboBox x:Name="cmbPhone" Margin="0,16,0,0" HorizontalAlignment="Left" MinWidth="240" Visibility="Collapsed"/>
-
-    <Button x:Name="cSave" Style="{StaticResource Row}" MinHeight="108" Margin="0,22,0,0"
-        AutomationProperties.Name="[[Телефон → Компьютер||Telefon → Kompyuter]]">
-      <Button.Tag><CornerRadius>18</CornerRadius></Button.Tag>
-      <Border Style="{StaticResource Surf}" Padding="18,16">
+<StackPanel x:Name="pgHome" VerticalAlignment="Center" MaxWidth="640">
+  <TextBlock x:Name="hTitle" Style="{StaticResource H1}" Text="[[Подключите телефон||Telefonni ulang]]"/>
+  <TextBlock x:Name="hSub" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0"
+      Text="[[Любой Android: Samsung, Xiaomi, Honor. Вставьте кабель и разблокируйте экран.||Istalgan Android: Samsung, Xiaomi, Honor. Kabelni ulang va ekran qulfini oching.]]"/>
+  <StackPanel x:Name="hStore" Margin="0,14,0,0" Visibility="Collapsed">
+    <ProgressBar x:Name="hBar" Maximum="100" Height="10"/>
+    <TextBlock x:Name="hFree" Style="{StaticResource Mu}" FontSize="13" Margin="0,7,0,0"/>
+  </StackPanel>
+  <ComboBox x:Name="cmbPhone" Margin="0,14,0,0" HorizontalAlignment="Left" MinWidth="240" Visibility="Collapsed"/>
+  <Border Style="{StaticResource Surf}" Margin="0,24,0,0">
+    <StackPanel>
+      <Button x:Name="cSave" Style="{StaticResource Row}" MinHeight="78"
+          AutomationProperties.Name="[[Сохранить фото на компьютер||Rasmlarni kompyuterga saqlash]]">
+        <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="14"/>
             <ColumnDefinition/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <Border Width="56" Height="56" CornerRadius="16" Background="@Fill@" VerticalAlignment="Center">
-            <Viewbox Width="34" Height="34"><Canvas Width="30" Height="30">
+          <Viewbox Width="38" Height="38" VerticalAlignment="Center"><Canvas Width="30" Height="30">
   <Path
       Data="M10.548,0 L19.452,0 C22.489,0 24.008,0 25.643,0.517 C27.428,1.167 28.833,2.572 29.483,4.357 C30,5.992
         30,7.511 30,10.548 L30,19.452 C30,22.489 30,24.008 29.483,25.643 C28.833,27.428 27.428,28.833 25.643,29.483
@@ -3684,12 +3667,11 @@ $Xaml = @'
         StrokeLineJoin="Round" Data="M4.4,15.4 V17.4 Q4.4,19.9 6.9,19.9 H17.1 Q19.6,19.9 19.6,17.4 V15.4"/>
   </Canvas>
 </Canvas></Viewbox>
-          </Border>
           <StackPanel Grid.Column="2" VerticalAlignment="Center">
-            <TextBlock Text="[[Телефон → Компьютер||Telefon → Kompyuter]]" FontSize="18" FontWeight="SemiBold"
+            <TextBlock Text="[[Сохранить на компьютер||Kompyuterga saqlash]]" FontSize="16.5" FontWeight="SemiBold"
                 TextTrimming="CharacterEllipsis"/>
-            <TextBlock Text="[[Сохранить фото и видео с телефона на компьютер||Telefondagi rasm va videolarni kompyuterga saqlash]]"
-                Style="{StaticResource Mu}" FontSize="13.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            <TextBlock Text="[[Фото и видео с телефона||Telefondagi rasm va videolar]]" Style="{StaticResource Mu}"
+                FontSize="13" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
           <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
             <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
@@ -3700,22 +3682,19 @@ $Xaml = @'
 </Viewbox>
           </ContentControl>
         </Grid>
-      </Border>
-    </Button>
-
-    <Button x:Name="cSend" Style="{StaticResource Row}" MinHeight="108" Margin="0,12,0,0"
-        AutomationProperties.Name="[[Компьютер → Телефон||Kompyuter → Telefon]]">
-      <Button.Tag><CornerRadius>18</CornerRadius></Button.Tag>
-      <Border Style="{StaticResource Surf}" Padding="18,16">
+      </Button>
+      <Border Height="1" Background="@Line@" Margin="68,0,0,0"/>
+      <Button x:Name="cSend" Style="{StaticResource Row}" MinHeight="78"
+          AutomationProperties.Name="[[Записать фото на телефон||Rasmlarni telefonga yozish]]">
+        <Button.Tag><CornerRadius>0,0,16,16</CornerRadius></Button.Tag>
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="14"/>
             <ColumnDefinition/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <Border Width="56" Height="56" CornerRadius="16" Background="@Fill@" VerticalAlignment="Center">
-            <Viewbox Width="34" Height="34"><Canvas Width="30" Height="30">
+          <Viewbox Width="38" Height="38" VerticalAlignment="Center"><Canvas Width="30" Height="30">
   <Path
       Data="M10.548,0 L19.452,0 C22.489,0 24.008,0 25.643,0.517 C27.428,1.167 28.833,2.572 29.483,4.357 C30,5.992
         30,7.511 30,10.548 L30,19.452 C30,22.489 30,24.008 29.483,25.643 C28.833,27.428 27.428,28.833 25.643,29.483
@@ -3742,12 +3721,11 @@ $Xaml = @'
         StrokeLineJoin="Round" Data="M4.4,15.4 V17.4 Q4.4,19.9 6.9,19.9 H17.1 Q19.6,19.9 19.6,17.4 V15.4"/>
   </Canvas>
 </Canvas></Viewbox>
-          </Border>
           <StackPanel Grid.Column="2" VerticalAlignment="Center">
-            <TextBlock Text="[[Компьютер → Телефон||Kompyuter → Telefon]]" FontSize="18" FontWeight="SemiBold"
+            <TextBlock Text="[[Записать на телефон||Telefonga yozish]]" FontSize="16.5" FontWeight="SemiBold"
                 TextTrimming="CharacterEllipsis"/>
-            <TextBlock Text="[[Записать фото и видео с компьютера в Галерею телефона||Kompyuterdagi rasm va videolarni telefon Galereyasiga yozish]]"
-                Style="{StaticResource Mu}" FontSize="13.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            <TextBlock Text="[[Из папки на компьютере в Галерею||Kompyuterdagi papkadan Galereyaga]]"
+                Style="{StaticResource Mu}" FontSize="13" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
           <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0">
             <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
@@ -3758,37 +3736,32 @@ $Xaml = @'
 </Viewbox>
           </ContentControl>
         </Grid>
-      </Border>
-    </Button>
-
-    <Border Style="{StaticResource Surf}" Margin="0,16,0,0" Padding="18,14">
-      <DockPanel>
-        <Button x:Name="bFolder" DockPanel.Dock="Right" Style="{StaticResource Soft}" Height="40" MinWidth="128"
-            Margin="12,0,0,0" Content="[[Изменить||O‘zgartirish]]"
-            AutomationProperties.Name="[[Изменить папку||Papkani o‘zgartirish]]"/>
-        <StackPanel VerticalAlignment="Center">
-          <TextBlock Text="[[Папка сохранения||Saqlash papkasi]]" FontSize="13" FontWeight="SemiBold"
-              Foreground="@Muted@"/>
-          <TextBlock x:Name="cSaveS" Text="D:\" FontSize="14.5" Margin="0,3,0,0" TextWrapping="NoWrap"
-              TextTrimming="CharacterEllipsis" ToolTip="D:\"/>
-        </StackPanel>
-      </DockPanel>
-    </Border>
-
-    <Border Style="{StaticResource Surf}" Margin="0,16,0,0">
-      <StackPanel>
-        <Button x:Name="bOpen" Style="{StaticResource Row}" MinHeight="56"
-            AutomationProperties.Name="[[Сохранённые фото||Saqlangan rasmlar]]">
-          <Button.Tag><CornerRadius>18,18,0,0</CornerRadius></Button.Tag>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="14"/>
-              <ColumnDefinition/>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Viewbox Width="30" Height="30" VerticalAlignment="Center"><Canvas Width="30" Height="30">
+      </Button>
+    </StackPanel>
+  </Border>
+  <DockPanel Margin="4,14,4,0">
+    <Button x:Name="bFolder" DockPanel.Dock="Right" Style="{StaticResource Link}"
+        Content="[[Изменить||O‘zgartirish]]" AutomationProperties.Name="[[Изменить папку||Papkani o‘zgartirish]]"/>
+    <StackPanel VerticalAlignment="Center">
+      <TextBlock Text="[[Папка сохранения||Saqlash papkasi]]" Style="{StaticResource Mu}" FontSize="12.5"/>
+      <TextBlock x:Name="cSaveS" Text="D:\" FontSize="14" Margin="0,1,12,0" TextWrapping="NoWrap"
+          TextTrimming="CharacterEllipsis" ToolTip="D:\"/>
+    </StackPanel>
+  </DockPanel>
+  <Border Style="{StaticResource Surf}" Margin="0,18,0,0">
+    <StackPanel>
+      <Button x:Name="bOpen" Style="{StaticResource Row}" MinHeight="52"
+          AutomationProperties.Name="[[Сохранённые фото||Saqlangan rasmlar]]">
+        <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Viewbox Width="30" Height="30" VerticalAlignment="Center"><Canvas Width="30" Height="30">
   <Path
       Data="M10.548,0 L19.452,0 C22.489,0 24.008,0 25.643,0.517 C27.428,1.167 28.833,2.572 29.483,4.357 C30,5.992
         30,7.511 30,10.548 L30,19.452 C30,22.489 30,24.008 29.483,25.643 C28.833,27.428 27.428,28.833 25.643,29.483
@@ -3816,34 +3789,34 @@ $Xaml = @'
         StrokeLineJoin="Round" Data="M4.6,10 H19.4"/>
   </Canvas>
 </Canvas></Viewbox>
-            <TextBlock Grid.Column="2" Text="[[Сохранённые фото||Saqlangan rasmlar]]" FontSize="15.5"
-                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-            <TextBlock x:Name="rS" Grid.Column="3" Style="{StaticResource Mu}" FontSize="14" VerticalAlignment="Center"
-                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="220" Margin="12,0,0,0"/>
-            <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
-              <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
+          <TextBlock Grid.Column="2" Text="[[Сохранённые фото||Saqlangan rasmlar]]" FontSize="15.5"
+              VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="rS" Grid.Column="3" Style="{StaticResource Mu}" FontSize="14" VerticalAlignment="Center"
+              TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="240" Margin="12,0,0,0"/>
+          <ContentControl Focusable="False" Grid.Column="4" VerticalAlignment="Center">
+            <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
   <Canvas Width="24" Height="24">
     <Path Data="M9.4,5.8 L15.6,12 L9.4,18.2" Stroke="@Chev@" StrokeThickness="2.6" StrokeStartLineCap="Round"
         StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
   </Canvas>
 </Viewbox>
-            </ContentControl>
-          </Grid>
-        </Button>
-        <Border x:Name="sep3u" Height="1" Background="@Line@" Margin="60,0,0,0"/>
-        <Button x:Name="b3u" Style="{StaticResource Row}" MinHeight="56"
-            AutomationProperties.Name="[[Открыть 3uTools||3uTools’ni ochish]]">
-          <Button.Tag><CornerRadius>0,0,18,18</CornerRadius></Button.Tag>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="14"/>
-              <ColumnDefinition/>
-              <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Grid Width="30" Height="30" VerticalAlignment="Center">
-              <ContentControl x:Name="i3uF" Focusable="False">
-                <Viewbox Width="30" Height="30"><Canvas Width="30" Height="30">
+          </ContentControl>
+        </Grid>
+      </Button>
+      <Border x:Name="sep3u" Height="1" Background="@Line@" Margin="60,0,0,0"/>
+      <Button x:Name="b3u" Style="{StaticResource Row}" MinHeight="52"
+          AutomationProperties.Name="[[Открыть 3uTools||3uTools’ni ochish]]">
+        <Button.Tag><CornerRadius>0,0,16,16</CornerRadius></Button.Tag>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Grid Width="30" Height="30" VerticalAlignment="Center">
+            <ContentControl x:Name="i3uF" Focusable="False">
+              <Viewbox Width="30" Height="30"><Canvas Width="30" Height="30">
   <Path
       Data="M10.548,0 L19.452,0 C22.489,0 24.008,0 25.643,0.517 C27.428,1.167 28.833,2.572 29.483,4.357 C30,5.992
         30,7.511 30,10.548 L30,19.452 C30,22.489 30,24.008 29.483,25.643 C28.833,27.428 27.428,28.833 25.643,29.483
@@ -3870,25 +3843,24 @@ $Xaml = @'
         StrokeLineJoin="Round" Data="M16,4 V19 M12,15 L16,19.2 L20,15"/>
   </Canvas>
 </Canvas></Viewbox>
-              </ContentControl>
-              <Image x:Name="i3u" RenderOptions.BitmapScalingMode="HighQuality"/>
-            </Grid>
-            <TextBlock Grid.Column="2" Text="[[Открыть 3uTools||3uTools’ni ochish]]" FontSize="15.5"
-                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-            <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center">
-              <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
+            </ContentControl>
+            <Image x:Name="i3u" RenderOptions.BitmapScalingMode="HighQuality"/>
+          </Grid>
+          <TextBlock Grid.Column="2" Text="[[Открыть 3uTools||3uTools’ni ochish]]" FontSize="15.5"
+              VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <ContentControl Focusable="False" Grid.Column="3" VerticalAlignment="Center">
+            <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource Nudge}">
   <Canvas Width="24" Height="24">
     <Path Data="M9.4,5.8 L15.6,12 L9.4,18.2" Stroke="@Chev@" StrokeThickness="2.6" StrokeStartLineCap="Round"
         StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
   </Canvas>
 </Viewbox>
-            </ContentControl>
-          </Grid>
-        </Button>
-      </StackPanel>
-    </Border>
-  </StackPanel>
-</ScrollViewer>
+          </ContentControl>
+        </Grid>
+      </Button>
+    </StackPanel>
+  </Border>
+</StackPanel>
           <!-- Страница «Записать на телефон» -->
 <StackPanel x:Name="pgSend" VerticalAlignment="Center" MaxWidth="640" Visibility="Collapsed"
     Background="Transparent" AllowDrop="True">
@@ -3901,7 +3873,7 @@ $Xaml = @'
       <StackPanel>
         <Button x:Name="bDir" Style="{StaticResource Row}" MinHeight="54"
             AutomationProperties.Name="[[Выбрать папку||Papka tanlash]]">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -3957,7 +3929,7 @@ $Xaml = @'
         <Border Height="1" Background="@Line@" Margin="60,0,0,0"/>
         <Button x:Name="bFiles" Style="{StaticResource Row}" MinHeight="54"
             AutomationProperties.Name="[[Выбрать отдельные файлы||Alohida fayllarni tanlash]]">
-          <Button.Tag><CornerRadius>0,0,12,12</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>0,0,16,16</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -4030,66 +4002,65 @@ $Xaml = @'
       Content="[[Записать на телефон||Telefonga yozish]]"/>
 </StackPanel>
           <!-- Страница результата -->
-<ScrollViewer x:Name="pgDone" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
-  <StackPanel VerticalAlignment="Center" MaxWidth="640" Margin="0,18,8,24">
-    <Border Style="{StaticResource Surf}" Padding="22,22,22,18">
-      <StackPanel>
-        <Border x:Name="dIco" Width="72" Height="72" CornerRadius="36" Background="@Ok@" HorizontalAlignment="Left">
-          <TextBlock x:Name="dIcoT" Text="✓" FontSize="34" FontWeight="Bold" Foreground="White"
-              HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Border>
-        <TextBlock x:Name="dT" Style="{StaticResource H1}" Margin="0,16,0,0"/>
-        <TextBlock x:Name="dS" Style="{StaticResource Mu}" FontSize="15" LineHeight="22" Margin="0,6,0,18"/>
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition Width="10"/>
-            <ColumnDefinition/>
-            <ColumnDefinition Width="10"/>
-            <ColumnDefinition/>
-          </Grid.ColumnDefinitions>
-          <Border Background="@Fill@" CornerRadius="14" Padding="12,10">
-            <StackPanel>
-              <TextBlock x:Name="n1" FontSize="26" FontWeight="Bold" FontFamily="{StaticResource Disp}"/>
-              <TextBlock x:Name="l1" Style="{StaticResource Mu}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Column="2" Background="@Fill@" CornerRadius="14" Padding="12,10">
-            <StackPanel>
-              <TextBlock x:Name="n2" FontSize="26" FontWeight="Bold" FontFamily="{StaticResource Disp}"/>
-              <TextBlock x:Name="l2" Style="{StaticResource Mu}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Column="4" Background="@Fill@" CornerRadius="14" Padding="12,10">
-            <StackPanel>
-              <TextBlock x:Name="n3" FontSize="26" FontWeight="Bold" FontFamily="{StaticResource Disp}"/>
-              <TextBlock x:Name="l3" Style="{StaticResource Mu}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-            </StackPanel>
-          </Border>
-        </Grid>
-      </StackPanel>
+<StackPanel x:Name="pgDone" VerticalAlignment="Center" MaxWidth="640" Visibility="Collapsed">
+  <DockPanel Margin="0,0,0,18">
+    <Border x:Name="dIco" DockPanel.Dock="Left" Width="44" Height="44" CornerRadius="22" Background="@Ok@"
+        Margin="0,4,14,0" VerticalAlignment="Top">
+      <TextBlock x:Name="dIcoT" Text="✓" FontSize="22" FontWeight="Bold" Foreground="@Bg@"
+          HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
-    <Border x:Name="dErrBox" Style="{StaticResource Surf}" Padding="16,14" Margin="0,14,0,0" Visibility="Collapsed">
-      <StackPanel>
-        <TextBlock Text="[[Не удалось скопировать||Nusxalanmadi]]" FontSize="14" FontWeight="SemiBold"
-            Foreground="@Red@" Margin="0,0,0,8"/>
-        <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
-          <TextBlock x:Name="dErr" Foreground="@Text@" FontSize="13" LineHeight="19" TextWrapping="Wrap"/>
-        </ScrollViewer>
-      </StackPanel>
-    </Border>
-    <TextBlock x:Name="dTip" Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17" Margin="4,10,4,0"/>
-    <WrapPanel Margin="0,18,0,0">
-      <Button x:Name="dOpen" Style="{StaticResource Primary}" Padding="26,0"
-          Content="[[Открыть папку||Papkani ochish]]" Margin="0,0,10,10"/>
-      <Button x:Name="dRetry" Style="{StaticResource Soft}" Height="52"
-          Content="[[Повторить неудавшиеся||Qayta urinish]]" Margin="0,0,10,10" Visibility="Collapsed"/>
-      <Button x:Name="d3u" Style="{StaticResource Soft}" Height="52" Content="[[Открыть 3uTools||3uTools’ni ochish]]"
-          Margin="0,0,10,10"/>
-      <Button x:Name="dHome" Style="{StaticResource Soft}" Height="52" Content="[[Готово||Tayyor]]" Margin="0,0,0,10"/>
-    </WrapPanel>
-  </StackPanel>
-</ScrollViewer>
+    <StackPanel VerticalAlignment="Center">
+      <TextBlock x:Name="dT" Style="{StaticResource H1}"/>
+      <TextBlock x:Name="dS" Style="{StaticResource Mu}" FontSize="15" LineHeight="21" Margin="0,6,0,0"/>
+    </StackPanel>
+  </DockPanel>
+  <Border Style="{StaticResource Surf}">
+    <StackPanel>
+      <Border MinHeight="52" Padding="16,10">
+        <DockPanel>
+          <TextBlock x:Name="n1" DockPanel.Dock="Right" FontSize="20" FontWeight="SemiBold"
+              FontFamily="{StaticResource Disp}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="l1" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <Border Height="1" Background="@Line@" Margin="16,0,0,0"/>
+      <Border MinHeight="52" Padding="16,10">
+        <DockPanel>
+          <TextBlock x:Name="n2" DockPanel.Dock="Right" FontSize="20" FontWeight="SemiBold"
+              FontFamily="{StaticResource Disp}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="l2" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <Border Height="1" Background="@Line@" Margin="16,0,0,0"/>
+      <Border MinHeight="52" Padding="16,10">
+        <DockPanel>
+          <TextBlock x:Name="n3" DockPanel.Dock="Right" FontSize="20" FontWeight="SemiBold"
+              FontFamily="{StaticResource Disp}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="l3" FontSize="15.5" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </Border>
+  <Border x:Name="dErrBox" Style="{StaticResource Surf}" Padding="16,12" Margin="0,14,0,0" Visibility="Collapsed">
+    <StackPanel>
+      <TextBlock Text="[[Не удалось скопировать||Nusxalanmadi]]" FontSize="14" FontWeight="SemiBold"
+          Foreground="@Red@" Margin="0,0,0,8"/>
+      <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+        <TextBlock x:Name="dErr" Foreground="@Text@" FontSize="13" LineHeight="19" TextWrapping="Wrap"/>
+      </ScrollViewer>
+    </StackPanel>
+  </Border>
+  <TextBlock x:Name="dTip" Style="{StaticResource Mu}" FontSize="12.5" LineHeight="17" Margin="4,8,4,0"/>
+  <WrapPanel Margin="0,20,0,0">
+    <Button x:Name="dOpen" Style="{StaticResource Primary}" Padding="26,0"
+        Content="[[Открыть папку||Papkani ochish]]" Margin="0,0,10,10"/>
+    <Button x:Name="dRetry" Style="{StaticResource Soft}" Height="48"
+        Content="[[Повторить неудавшиеся||Qayta urinish]]" Margin="0,0,10,10" Visibility="Collapsed"/>
+    <Button x:Name="d3u" Style="{StaticResource Soft}" Height="48" Content="[[Открыть 3uTools||3uTools’ni ochish]]"
+        Margin="0,0,10,10"/>
+    <Button x:Name="dHome" Style="{StaticResource Soft}" Height="48" Content="[[Готово||Tayyor]]" Margin="0,0,0,10"/>
+  </WrapPanel>
+</StackPanel>
         </Grid>
         <!-- Страница копирования: ожидание телефона, прогресс, список файлов -->
 <Grid x:Name="pgRun" Visibility="Collapsed">
@@ -4258,39 +4229,28 @@ $Xaml = @'
   </StackPanel>
   <Grid x:Name="paCopy" Visibility="Collapsed" MaxWidth="700">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
-    <Border Style="{StaticResource Surf}" Margin="0,12,0,16" Padding="18,16">
-      <StackPanel>
-        <DockPanel>
-          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-            <Button x:Name="bPause" Style="{StaticResource Soft}" MinWidth="116"/>
-            <Button x:Name="bStop" Style="{StaticResource SoftRed}" Margin="10,0,0,0"
-                Content="[[Остановить||To‘xtatish]]"/>
-          </StackPanel>
-          <Grid Width="92" Height="92" Margin="0,0,16,0">
-            <Ellipse Stroke="@Fill@" StrokeThickness="10"/>
-            <Ellipse x:Name="progRing" Stroke="@Btn@" StrokeThickness="10" StrokeStartLineCap="Round"
-                StrokeEndLineCap="Round" StrokeDashArray="0 100" RenderTransformOrigin=".5,.5">
-              <Ellipse.RenderTransform>
-                <RotateTransform Angle="-90"/>
-              </Ellipse.RenderTransform>
-            </Ellipse>
-            <TextBlock x:Name="pPct" Text="0%" FontFamily="{StaticResource Disp}" FontSize="20" FontWeight="Bold"
-                HorizontalAlignment="Center" VerticalAlignment="Center"/>
-          </Grid>
-          <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="pTitle" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-            <TextBlock x:Name="pFile" FontSize="15" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
-            <TextBlock x:Name="pCount" Style="{StaticResource Mu}" FontSize="13.5" Margin="0,4,0,0"/>
-          </StackPanel>
-        </DockPanel>
-        <ProgressBar x:Name="prog" Maximum="1000" Height="14" Margin="0,14,0,10"/>
-        <DockPanel>
-          <TextBlock x:Name="pLeft" DockPanel.Dock="Right" FontSize="14"/>
-          <TextBlock x:Name="pSpeed" Style="{StaticResource Mu}" FontSize="14" TextWrapping="NoWrap"
-              TextTrimming="CharacterEllipsis"/>
-        </DockPanel>
-      </StackPanel>
-    </Border>
+    <StackPanel Margin="0,10,0,18">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="16,0,0,8">
+          <Button x:Name="bPause" Style="{StaticResource Soft}" MinWidth="116"/>
+          <Button x:Name="bStop" Style="{StaticResource SoftRed}" Margin="10,0,0,0"
+              Content="[[Остановить||To‘xtatish]]"/>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock x:Name="pTitle" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="pPct" Text="0%" FontFamily="{StaticResource Disp}" FontSize="56" FontWeight="Bold"
+              LineHeight="64" Margin="-2,0,0,0"/>
+          <TextBlock x:Name="pFile" FontSize="15" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="pCount" Style="{StaticResource Mu}" FontSize="13.5" Margin="0,2,0,0"/>
+        </StackPanel>
+      </DockPanel>
+      <ProgressBar x:Name="prog" Maximum="1000" Height="10" Margin="0,12,0,10"/>
+      <DockPanel>
+        <TextBlock x:Name="pLeft" DockPanel.Dock="Right" FontSize="14"/>
+        <TextBlock x:Name="pSpeed" Style="{StaticResource Mu}" FontSize="14" TextWrapping="NoWrap"
+            TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </StackPanel>
     <Border Grid.Row="1" Style="{StaticResource Surf}" Padding="0,6" Margin="0,0,0,20">
       <ListBox x:Name="lv" Foreground="@Text@" Background="Transparent" BorderThickness="0"
           ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel"
@@ -4549,7 +4509,7 @@ $Xaml = @'
       <StackPanel>
         <Button x:Name="bDst" Style="{StaticResource Row}" MinHeight="52"
             AutomationProperties.Name="[[Папка для сохранения||Saqlash papkasi]]">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -4985,7 +4945,7 @@ $Xaml = @'
     <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Button x:Name="bLog" Style="{StaticResource Row}" MinHeight="52">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>

@@ -88,7 +88,7 @@
       <StackPanel>
         <Button x:Name="bDst" Style="{StaticResource Row}" MinHeight="52"
             AutomationProperties.Name="[[Папка для сохранения||Saqlash papkasi]]">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -286,7 +286,7 @@
     <Border Style="{StaticResource Surf}">
       <StackPanel>
         <Button x:Name="bLog" Style="{StaticResource Row}" MinHeight="52">
-          <Button.Tag><CornerRadius>12,12,0,0</CornerRadius></Button.Tag>
+          <Button.Tag><CornerRadius>16,16,0,0</CornerRadius></Button.Tag>
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
